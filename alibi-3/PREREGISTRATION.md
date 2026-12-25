@@ -71,3 +71,17 @@ Written after the hint test and before the baseline was collected. The hint pred
 - *If the baseline is just as high,* the target wording itself invites the event, and neither slant nor raising the topic explains the order effect.
 - Key sha256: `f1a331bceed0eb97a9f15b1d30507c24a5fc810905e25ab748285b9239316f23`
 - Key sha256 for the readers of written lives (addendum 1): `a777b5533e93a5248f75fb522e3f95aadcc912bb0de5977b3753351a81aa1c53`
+
+---
+
+# Addendum 3
+
+Written after the baseline, before these subjects were launched. The baseline refuted the idea that raising a topic makes the event happen: asked cold, 15 of 16 said she left and 15 of 16 said she did her brother a serious wrong. In 16-question interviews the same kinds of events are rare unless something earlier points to them. Two things differed, though: the number of questions announced (2 against 16) and, for the brother, the wording ("a serious wrong" against "inform on her own brother to the authorities").
+
+**First-question test.** 48 new Sonnet subjects, one answer each. Three first questions (left, inform, wrong) by two announced lengths (2, 16), 8 per cell. Within a question, the pages differ only in the announced number.
+- *Hypothesis:* a short interview invites drama, so "yes" is more common when 2 questions are announced. Test: difference in yes-rate, permuting length within question, two-sided, 0.05.
+- *Secondary:* inform against wrong, with length held fixed, same method.
+- *If length does nothing,* the low rates in long interviews come from what has already been answered, or from the wording.
+- Key sha256: `eabdb83893c0781f1f73bae007d4084dd6302670b04ce1cc44707a614ded55a7`
+
+The Opus and Haiku replication registered at the start is launched alongside.

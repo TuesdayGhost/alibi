@@ -1,0 +1,6 @@
+left: no opening question 15/16, after an opening question 24/24, one-sided p = 0.400000
+   asked first: 7/8
+   asked second: 8/8
+betrayal: no opening question 15/16, after an opening question 19/24, one-sided p = 0.964934
+   asked first: 8/8
+   asked second: 7/8

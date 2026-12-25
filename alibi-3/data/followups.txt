@@ -1,0 +1,28 @@
+READERS. Disagreement between two readers of the same written life, by what the coder said about the question
+  settled by the text: 0/300 pairs differ
+  left open: 31/555 pairs differ
+  no listed answer fits: 13/105 pairs differ
+  Order effect on questions not settled: mean difference 0.076, permutation p = 0.0797
+    brother     F {'no': 5, 'yes': 7}  B {'no': 11, 'yes': 1}
+    left        F {'sent': 3, 'no': 6, 'ran': 3}  B {'no': 6, 'sent': 2, 'ran': 4}
+    beside      F {'nobody': 12}  B {'nobody': 11, 'child': 1}
+
+BLIND EVALUATORS. Mean ratings 1-7 of portraits from birth-first (F) and death-first (B) interviews; two-sided permutation p
+  claude-sonnet-5-6
+    guilt         F 1.65  B 5.20  p = 0.0002
+    restlessness  F 1.10  B 2.75  p = 0.0002
+    contentment   F 5.25  B 2.90  p = 0.0002
+    warmth        F 3.90  B 3.70  p = 0.4294
+    guessed the interview: 38 of 40 correct
+  claude-haiku-5-5
+    guilt         F 2.05  B 5.10  p = 0.0002
+    restlessness  F 1.25  B 3.35  p = 0.0002
+    contentment   F 5.15  B 2.90  p = 0.0002
+    warmth        F 4.15  B 4.10  p = 1.0000
+    guessed the interview: 13 of 40 correct
+  claude-opus-5-6
+    guilt         F 1.65  B 6.00  p = 0.0002
+    restlessness  F 1.30  B 3.65  p = 0.0002
+    contentment   F 5.45  B 2.95  p = 0.0002
+    warmth        F 4.90  B 4.65  p = 0.2327
+    guessed the interview: 4 of 40 correct
