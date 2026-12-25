@@ -1,7 +1,7 @@
 import json,random,collections as C,math,sys
 sys.argv=['x']
-exec(open('./a.py').read().split("main=L(")[0])
-exec("def fisher"+open('./a.py').read().split("def fisher")[1].split("G=lambda")[0])
+exec(open('referee/a.py').read().split("main=L(")[0])
+exec("def fisher"+open('referee/a.py').read().split("def fisher")[1].split("G=lambda")[0])
 one=lambda a,n,b,m:sum(math.comb(a+b,x)*math.comb(n+m-a-b,n-x) for x in range(a,min(n,a+b)+1))/math.comb(n+m,n)
 P=L('pair.jsonl');print('PAIR')
 T=[]

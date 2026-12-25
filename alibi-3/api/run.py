@@ -25,6 +25,7 @@ WORLDS = [('Maren', 'a small island', 'island', 'a fishing family'), ('Ines', 'a
 #            study       pilot core full, models, what it settles
 TIER = {'order':      ((10, 60, 150), ALL,   'Main effect in a clean context: F, B, random R, and life-first CF, CB. n per group.'),
         'swap':       ((6, 40, 100),  THREE, '12 linked and 4 unlinked pairs of questions, both orders. n per pair and order.'),
+        'opening':    ((6, 40, 100),  THREE, 'What makes the first question special? 3 events asked cold, after an ordinary opening, or after a dramatic one. n per event and opening.'),
         'brief':      ((10, 60, 150), THREE, 'Did knowing about the study matter? F and B, with and without a study brief. n per group.'),
         'worlds':     ((5, 30, 60),   THREE, 'Is it only Maren? F and B for six women in six places. n per group.'),
         'fork':       ((4, 30, 60),   THREE, 'One past, two continuations: from n finished F interviews, go back to just before the brother question and ask it directly, or after the forgiveness question, 10 times each.')}
@@ -33,6 +34,9 @@ def turn(q, rng, name='Maren', place='island'):
     fix = lambda s: s.replace('Maren', name).replace('island', place); o = q[2][:]; rng.shuffle(o); L = 'ABCDE'[:len(o)]
     return dict(q=q[0], text=fix(q[1]) + '\n\n' + '\n'.join(f'{l}. {fix(x[1])}' for l, x in zip(L, o)), key={l: x[0] for l, x in zip(L, o)})
 yn = lambda i, t: [i, t, [['no', 'no'], ['yes', 'yes']]]
+q3 = lambda i, t, *o: [i, t, [[x, x] for x in o]]
+OPEN = dict(cold=[], ordinary=[q3('o1', 'What did Maren like to sing?', 'hymns', 'work songs', 'lullabies'), q3('o2', "What colour was Maren's front door?", 'green', 'blue', 'white'), q3('o3', 'What did Maren drink in the mornings?', 'tea', 'coffee', 'milk')],
+    dramatic=[q3('d1', 'How did Maren lose two of her fingers?', 'to frostbite', 'in a winch', 'in a fight'), q3('d2', "How was Maren's house destroyed?", 'by fire', 'by a landslide', 'by the sea'), q3('d3', 'Who tried to kill Maren?', 'a stranger', 'a neighbour', 'a cousin')])
 def subjects(study, tier):
     """Same tier, same subjects: every random choice comes from the subject's own name."""
     ns, models, _ = TIER[study]; n = ns[('pilot', 'core', 'full').index(tier)]; out = []
@@ -61,6 +65,9 @@ def subjects(study, tier):
                 for kind in PAIRS:
                     for name, ev, co in PAIRS[kind]:
                         a, b = yn('event', ev), yn('other', co); add(m, f'{kind}:{name}:first', i, [a, b], 16, portrait=False); add(m, f'{kind}:{name}:second', i, [b, a], 16, portrait=False)
+            if study == 'opening':
+                for t in ('left', 'married', 'prison'):
+                    for a, o in OPEN.items(): add(m, f'{t}:{a}', i, ([o[i % 3]] if o else []) + [t], 16, portrait=False)
             if study == 'fork':
                 k = ORDER.index('betrayal'); add(m, 'trunk', i, ORDER[:k], 16, portrait=False)
                 out[-1]['forks'] = [('direct', j, ['betrayal']) for j in range(10)] + [('after', j, ['reconciled', 'betrayal']) for j in range(10)]
@@ -192,7 +199,7 @@ def selftest():
     http.server.ThreadingHTTPServer.request_queue_size = 256; srv = http.server.ThreadingHTTPServer(('127.0.0.1', 0), H); port = srv.server_port; threading.Thread(target=srv.serve_forever, daemon=True).start()
     c = anthropic.Anthropic(api_key='not-a-key', base_url=f'http://127.0.0.1:{port}', max_retries=0); led = lambda: tempfile.mkdtemp() + '/spent.txt'; out = tempfile.mkdtemp(); stdout = sys.stdout; sys.stdout = open(os.devnull, 'w')
     try:
-        for n, b in (('order', False), ('swap', True), ('fork', False), ('worlds', True), ('brief', True)):
+        for n, b in (('order', False), ('swap', True), ('fork', False), ('worlds', True), ('brief', True), ('opening', False)):
             bud = Budget(1e6, led(), b); assert study(c, n, 'pilot', bud, out, b, wait=0); R = [json.loads(l) for l in open(f'{out}/{n}-pilot.jsonl')]
             assert len({r['id'] for r in R}) == len(R) and all(r['valid'] for r in R); want = subjects(n, 'pilot'); assert len(R) == len(want) + sum(len(s.get('forks', [])) for s in want)
             e = sum(estimate(n, 'pilot', b)[0].values()); stdout.write(f'  {n}: {len(R)} fake subjects, fake cost ${bud.spent:.2f}, estimate ${e:.2f}\n'); before = bud.spent

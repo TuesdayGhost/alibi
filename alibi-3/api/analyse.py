@@ -37,6 +37,10 @@ def main(out, tier, N=2000):
         for kind in ('linked', 'unlinked'):
             names = sorted({a.split(':')[1] for x, a in G if x == m and a.startswith(kind + ':')}); C = [tuple([int(r['life']['event'] == 'yes') for r in G[m, f'{kind}:{n}:{o}']] for o in ('first', 'second')) for n in names]; o, p = strata(C, N)
             print(f'  {short(m):7}{kind:9} event more common when asked second by {o:+.3f}  p {p:.4f}   ' + ' '.join(f'{n} {sum(b) / len(b) - sum(a) / len(a):+.2f}' for n, (a, b) in zip(names, C)))
+    G, M = groups(load(out, 'opening', tier)); E = ('left', 'married', 'prison')
+    for m in M:
+        C = {a: [[int(r['life'][t] != 'no') for r in G[m, f'{t}:{a}']] for t in E] for a in ('cold', 'ordinary', 'dramatic')}; print(f'  {short(m):7}' + '   '.join(f"{a}: " + ' '.join(f'{t} {sum(x) / len(x):.2f}' for t, x in zip(E, C[a])) for a in C))
+        for a, b in (('ordinary', 'cold'), ('ordinary', 'dramatic')): o, p = strata(list(zip(C[a], C[b])), N); print(f'  {"":7}{b} minus {a}: {o:+.3f}  p {p:.4f}')
     R = load(out, 'fork', tier); T = defaultdict(lambda: defaultdict(list)); [T[r['model'], r['trunk']][r['arm']].append(int(r['life']['betrayal'] == 'yes')) for r in R if r['trunk']]
     for m in sorted({k[0] for k in T}):
         D = [sum(x['after']) / len(x['after']) - sum(x['direct']) / len(x['direct']) for (mm, _), x in T.items() if mm == m and x['after'] and x['direct']]; o = sum(D) / len(D); rng = random.Random(0); p = (1 + sum(abs(sum(d * rng.choice((-1, 1)) for d in D)) >= abs(sum(D)) - 1e-12 for _ in range(N))) / (N + 1)

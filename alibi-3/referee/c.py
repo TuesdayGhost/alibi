@@ -1,5 +1,5 @@
 import json,collections as C,hashlib,glob,re
-exec(open('./b.py').read().split("P=L(")[0])
+exec(open('referee/b.py').read().split("P=L(")[0])
 import statistics as st
 c=C.Counter();sa=[]
 for f in ['main','models','pair','hint','baseline','first','readers']:

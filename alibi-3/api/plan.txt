@@ -2,29 +2,33 @@
 PILOT                                             haiku   sonnet     opus    fable    total   in batches
   order      200 subjects    3,480 requests           0.21     4.13     8.27    16.54    29.15        14.58
   swap       576 subjects    1,152 requests           0.04     0.71     1.42     0.00     2.17         1.08
+  opening    162 subjects      270 requests           0.01     0.16     0.33     0.00     0.50         0.25
   brief      120 subjects    2,040 requests           0.15     3.08     6.17     0.00     9.41         4.70
   worlds     180 subjects    3,060 requests           0.23     4.56     9.12     0.00    13.91         6.96
   fork        12 subjects      468 requests           0.03     0.69     1.38     0.00     2.10         1.05
-  all                                                                                56.74        28.37   if replies run three times longer: 144 / 72
+  all                                                                                57.24        28.62   if replies run three times longer: 145 / 73
 
 CORE                                              haiku   sonnet     opus    fable    total   in batches
   order    1,200 subjects   20,880 requests           1.24    24.81    49.61    99.22   174.88        87.44
   swap     3,840 subjects    7,680 requests           0.24     4.74     9.47     0.00    14.45         7.22
+  opening  1,080 subjects    1,800 requests           0.05     1.10     2.20     0.00     3.35         1.68
   brief      720 subjects   12,240 requests           0.93    18.51    37.02     0.00    56.45        28.22
   worlds   1,080 subjects   18,360 requests           1.37    27.37    54.75     0.00    83.49        41.74
   fork        90 subjects    3,510 requests           0.26     5.16    10.31     0.00    15.73         7.86
-  all                                                                               344.99       172.50   if replies run three times longer: 874 / 437
+  all                                                                               348.34       174.17   if replies run three times longer: 883 / 441
 
 FULL                                              haiku   sonnet     opus    fable    total   in batches
   order    3,000 subjects   52,200 requests           3.10    62.02   124.02   248.04   437.18       218.59
   swap     9,600 subjects   19,200 requests           0.59    11.84    23.68     0.00    36.12        18.06
+  opening  2,700 subjects    4,500 requests           0.14     2.75     5.49     0.00     8.38         4.19
   brief    1,800 subjects   30,600 requests           2.31    46.27    92.54     0.00   141.12        70.56
   worlds   2,160 subjects   36,720 requests           2.74    54.75   109.49     0.00   166.98        83.49
   fork       180 subjects    7,020 requests           0.52    10.31    20.63     0.00    31.45        15.73
-  all                                                                               812.85       406.42   if replies run three times longer: 2058 / 1029
+  all                                                                               821.23       410.61   if replies run three times longer: 2080 / 1040
 
   order: Main effect in a clean context: F, B, random R, and life-first CF, CB. n per group.
   swap: 12 linked and 4 unlinked pairs of questions, both orders. n per pair and order.
+  opening: What makes the first question special? 3 events asked cold, after an ordinary opening, or after a dramatic one. n per event and opening.
   brief: Did knowing about the study matter? F and B, with and without a study brief. n per group.
   worlds: Is it only Maren? F and B for six women in six places. n per group.
   fork: One past, two continuations: from n finished F interviews, go back to just before the brother question and ask it directly, or after the forgiveness question, 10 times each.

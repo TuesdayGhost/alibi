@@ -1,0 +1,3 @@
+ordinary  opening: left the island 0/10   {('work', 'no'): 9, ('hymns', 'no'): 1}
+dramatic  opening: left the island 4/10   {('winch', 'no'): 6, ('winch', 'ran'): 2, ('winch', 'sent'): 2}
+TEST  two-sided Fisher p = 0.08669
