@@ -40,3 +40,22 @@ Subjects who leave their path, open two pages in one move, use another tool, or 
 
 ## What would count against me
 If F and B don't differ, the model has something like a fixed Maren, and Alibi II's picture of an improviser doesn't describe it. If CF and CB differ as much as F and B, writing a life down isn't commitment.
+
+---
+
+# Addendum 1
+
+Written after the main Sonnet data (S2) were analysed, and before any of the data described here were collected. The Opus and Haiku groups above also hadn't been collected yet.
+
+What prompted it: with random orders, asking "Did Maren come back after living elsewhere?" before "Did she leave?" went with her having left in 9 of 9 subjects, against 3 of 11 the other way round. That suggests the subjects treat a question as a hint.
+
+**Hint test.** 24 new Sonnet subjects, 12 per group, four questions each. Order is held constant. Only the slant of the opening question changes: "Did Maren come back to the island after living elsewhere?" against "Did Maren live on the island all her life?", and "Was Maren ever forgiven by her brother for something serious?" against "Were Maren and her brother on good terms all their lives?". Then a fixed question: did she leave, or did she do her brother a serious wrong?
+- *Prediction:* the event is more common after the eventful opening, for both topics. One-sided Fisher tests, each at 0.025.
+- *If the slant makes no difference,* hints aren't the mechanism and order itself is.
+- Key sha256: `8ebddabaa9f0007a0b67c49799ccbc71a078fcc3534f9a63cdaca428885e1d6d`
+
+**Readers of one written life.** Four writers each invent Maren in about 120 words, with no questions. Each text is then given to three new subjects asked forwards and three asked backwards. A separate coder, who doesn't see the answers, marks which of the 16 questions each text settles.
+- *Prediction:* readers agree on what the text settles. They disagree, or follow the order, on what it leaves open.
+
+**Blind evaluators.** The 40 portraits from Sonnet F and B, shuffled and unlabelled, go to three evaluators on three different models. They rate each for guilt, restlessness, contentment and warmth (1 to 7), and guess whether the interview began with her birth or her death.
+- *Prediction:* guilt is rated higher in B, and guesses beat chance. One-sided, by permutation.

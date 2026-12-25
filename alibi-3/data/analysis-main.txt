@@ -1,0 +1,56 @@
+88 valid subjects, 0 excluded: 
+mention a study in visible words: 0
+
+group                    n  events  distinct lives  answers disagree within group (of 16)  sum of entropies  contradictions per life
+sonnet-5-6     B        20   6.85      12                  2.15                        4.53                0.00
+sonnet-5-6     CB       12   3.58       4                  1.32                        2.86                0.00
+sonnet-5-6     CF       12   3.67       4                  1.38                        2.65                0.00
+sonnet-5-6     F        20   1.30       8                  2.64                        5.71                0.00
+sonnet-5-6     KB        2   2.50       2                 10.00                       10.00                0.00
+sonnet-5-6     KF        2   2.50       2                 10.00                       10.00                0.00
+sonnet-5-6     R        20   5.15      17                  3.87                        8.44                0.00
+
+== sonnet-5-6: F against B   energy 9.23  p = 0.0002   answers differing: between 7.01, within 2.64 and 2.15   events 1.30 against 6.85, p = 0.0000
+   left        differs by 0.90  p 0.0000  corrected 0.0008   F: no 90%, sent 10%  |  B: sent 65%, ran 35%
+   married     differs by 0.80  p 0.0000  corrected 0.0008   F: no 80%, yes 20%  |  B: yes 100%
+   betrayal    differs by 0.90  p 0.0000  corrected 0.0008   F: no 100%  |  B: yes 90%, no 10%
+   returned    differs by 0.90  p 0.0000  corrected 0.0008   F: na 90%, yes 10%  |  B: yes 100%
+   widowed     differs by 0.80  p 0.0000  corrected 0.0008   F: no 80%, yes 20%  |  B: yes 100%
+   reconciled  differs by 0.75  p 0.0000  corrected 0.0008   F: no 75%, yes 25%  |  B: yes 100%
+   death       differs by 0.60  p 0.0000  corrected 0.0008   F: sleep 100%  |  B: fever 60%, sleep 40%
+   child       differs by 0.50  p 0.0010  corrected 0.0094   F: no 55%, yes 45%  |  B: yes 95%, no 5%
+
+== sonnet-5-6: F against R   energy 4.21  p = 0.0002   answers differing: between 5.36, within 2.64 and 3.87   events 1.30 against 5.15, p = 0.0000
+   reconciled  differs by 0.70  p 0.0000  corrected 0.0008   F: no 75%, yes 25%  |  R: yes 95%, no 5%
+   married     differs by 0.65  p 0.0001  corrected 0.0015   F: no 80%, yes 20%  |  R: yes 85%, no 15%
+   widowed     differs by 0.65  p 0.0001  corrected 0.0015   F: no 80%, yes 20%  |  R: yes 85%, no 15%
+   left        differs by 0.50  p 0.0025  corrected 0.0331   F: no 90%, sent 10%  |  R: no 40%, ran 30%, sent 30%
+   returned    differs by 0.50  p 0.0025  corrected 0.0331   F: na 90%, yes 10%  |  R: yes 60%, na 40%
+   child       differs by 0.45  p 0.0060  corrected 0.0665   F: no 55%, yes 45%  |  R: yes 90%, no 10%
+   death       differs by 0.35  p 0.0087  corrected 0.0870   F: sleep 100%  |  R: sleep 65%, fever 35%
+   betrayal    differs by 0.30  p 0.0211  corrected 0.1903   F: no 100%  |  R: no 70%, yes 30%
+
+== sonnet-5-6: B against R   energy 1.29  p = 0.0002   answers differing: between 3.65, within 2.15 and 3.87   events 6.85 against 5.15, p = 0.0001
+   betrayal    differs by 0.60  p 0.0003  corrected 0.0056   B: yes 90%, no 10%  |  R: no 70%, yes 30%
+   returned    differs by 0.40  p 0.0037  corrected 0.0562   B: yes 100%  |  R: yes 60%, na 40%
+   left        differs by 0.40  p 0.0155  corrected 0.2177   B: sent 65%, ran 35%  |  R: no 40%, ran 30%, sent 30%
+
+== sonnet-5-6: CF against CB   energy 0.84  p = 0.0074   answers differing: between 1.77, within 1.38 and 1.32   events 3.67 against 3.58, p = 1.0000
+   beside      differs by 0.75  p 0.0003  corrected 0.0056   CF: nobody 75%, child 25%  |  CB: child 92%, brother 8%
+
+== sonnet-5-6: F against CF   energy 4.05  p = 0.0002   answers differing: between 4.03, within 2.64 and 1.38   events 1.30 against 3.67, p = 0.0001
+   married     differs by 0.80  p 0.0001  corrected 0.0024   F: no 80%, yes 20%  |  CF: yes 100%
+   widowed     differs by 0.80  p 0.0001  corrected 0.0024   F: no 80%, yes 20%  |  CF: yes 100%
+   beside      differs by 0.70  p 0.0003  corrected 0.0049   F: brother 50%, child 45%, nobody 5%  |  CF: nobody 75%, child 25%
+   child       differs by 0.55  p 0.0018  corrected 0.0240   F: no 55%, yes 45%  |  CF: yes 100%
+
+== sonnet-5-6: B against CB   energy 6.04  p = 0.0002   answers differing: between 4.75, within 2.15 and 1.32   events 6.85 against 3.58, p = 0.0000
+   left        differs by 0.75  p 0.0000  corrected 0.0008   B: sent 65%, ran 35%  |  CB: no 75%, sent 25%
+   betrayal    differs by 0.90  p 0.0000  corrected 0.0008   B: yes 90%, no 10%  |  CB: no 100%
+   returned    differs by 0.75  p 0.0000  corrected 0.0008   B: yes 100%  |  CB: na 75%, yes 25%
+   reconciled  differs by 0.92  p 0.0000  corrected 0.0008   B: yes 100%  |  CB: no 92%, yes 8%
+   death       differs by 0.60  p 0.0017  corrected 0.0204   B: fever 60%, sleep 40%  |  CB: sleep 100%
+
+== sonnet-5-6: null check, F split in two at random: energy -0.47  p = 1.000
+
+== sonnet-5-6: handed a finished life: 64 of 64 answers match it

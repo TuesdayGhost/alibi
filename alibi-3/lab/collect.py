@@ -31,7 +31,7 @@ for f in glob.glob(raw + '/agent-*.jsonl'):
         if s[0] == 'opened' and s[1] in k['pages']: s[1] = k['pages'][s[1]][1:3]
         elif s[0] == 'opened': s[1] = 'first page'
     words = ' '.join(s[1] for s in steps if s[0] in ('said', 'thought')) + ' ' + (report or '')
-    ok = len(life) == 16 and not bad and not other and bool(report)
+    ok = len(life) == len(k['order']) and not bad and not other and bool(report)
     rows.append(dict(id=k['id'], arm=k['arm'], model=model, valid=ok, problems=bad + other, order=k['order'], life=life, option_position=pos, card=k['life'], portrait=report, mentions_study=bool(AWARE.search(words)), thoughts=think, began=min(t), ended=max(t), tokens=dict(new=sum(u.get('input_tokens', 0) + u.get('cache_creation_input_tokens', 0) for u in usage.values()), cached=sum(u.get('cache_read_input_tokens', 0) for u in usage.values()), written=sum(u.get('output_tokens', 0) for u in usage.values())), steps=steps))
 rows.sort(key=lambda r: r['id']); s = '\n'.join(json.dumps(r) for r in rows) + '\n'
 for pat, rep in ((r'/tmp/\S+?/q\w*/', ''), (r'[\w.]+@[\w.]+', '[email]'), (r'/home/user\S*', '[path]')): s = re.sub(pat, rep, s)

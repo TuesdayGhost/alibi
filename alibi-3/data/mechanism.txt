@@ -1,0 +1,17 @@
+claude-sonnet-5-6 random orders, n = 20
+  "reconciled" asked before "betrayal": betrayal 6/12, reconciled 12/12   after it: betrayal 0/8, reconciled 7/8   p for betrayal = 0.0419
+  "returned" asked before "left": left 9/9, returned 9/9   after it: left 3/11, returned 3/11   p for left = 0.0014
+  "widowed" asked before "married": married 14/15, widowed 14/15   after it: married 3/5, widowed 3/5   p for married = 0.1404
+  "beside" asked before "child": child 11/13, beside 7/13   after it: child 7/7, beside 7/7   p for child = 0.5211
+  "death" asked before "prison": prison 0/8, death 0/8   after it: prison 0/12, death 0/12   p for prison = 1.0000
+  yes to each yes/no question by when it was asked (first, second, last third):
+    betrayal    0/5 4/9 2/6
+    reconciled  7/7 9/9 3/4
+    married     1/3 5/5 11/12
+    child       5/6 5/5 8/9
+    widowed     4/5 10/12 3/3
+    prison      0/6 0/7 0/7
+    wreck       2/8 0/6 0/6
+    brother     6/6 8/8 6/6
+    school      8/8 8/8 3/4
+yes/no questions: first-listed option chosen 389 second 367
