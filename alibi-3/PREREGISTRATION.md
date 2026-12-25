@@ -122,3 +122,18 @@ Written after the opening test, before these subjects were launched. Test 1 held
 - *If both are near zero,* what matters is that a question has already been answered. *If the dramatic opening restores leaving,* the opening sets the kind of life.
 - This is the last subagent experiment, whatever it shows.
 - Key sha256: `c2445e27cecfc5037edbd1cdce267347e98182c19a47819a0e2bb16a9eee05e9`
+
+---
+
+# Addendum 7
+
+Written before these subjects were launched. Addendum 6 called its test the last subagent experiment. The patron has since sent the neutral message "Continue", which makes a rerun with uninformed subjects possible, and asked for it.
+
+**Check made first.** One pilot subject was launched and its full record read. The only patron message in it was "Continue", and no words about the study appeared. Its working folder was named after the project, so the subjects below are launched from the parent folder. The pilot is not used in any test. `lab/audit.py` checks every subject the same way, and any subject that received a description of the study is excluded and reported.
+
+**Uninformed rerun.** 60 new Sonnet subjects, questionnaires made by the same scripts.
+- *Primary:* birth first (20) against death first (20), energy distance, 0.05. *Prediction:* they differ. If the distance is less than half the informed one (9.23), I will say that knowing about the study produced much of the original result.
+- *Secondary:* informed against uninformed, for each order separately, Holm correction. *Prediction:* no significant difference. Failing to find one isn't proof that there is none. The two sets were also run at different times.
+- *Opening:* "Did she ever leave?" asked first (10) or after one question about her family (10). Two-sided Fisher test, 0.05. *Prediction:* fewer leave when it comes second.
+- Key sha256, main: `d52c899f5eb5154ca88691d71c93f9f87715d6bd936be1b40388cc347792e683`
+- Key sha256, opening: `3efae0f1c609a73e68b5a1b2f1bef47bc10e5cc73f6d4855ce9ed9e918486ad9`
