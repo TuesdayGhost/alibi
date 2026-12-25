@@ -22,7 +22,7 @@ def mtest(x, y, seed=2):
     for _ in range(PERM): rng.shuffle(z); hit += abs(mean(z[:n]) - mean(z[n:])) >= d - 1e-12
     return (hit + 1) / (PERM + 1)
 def ctest(x, y, seed=3): # any difference in answer frequencies
-    st = lambda a, b: sum(abs(a.count(k) / len(a) - b.count(k) / len(b)) for k in set(a + b)) / 2
+    st = lambda a, b: sum(abs(a.count(k) / len(a) - b.count(k) / len(b)) for k in sorted(set(a + b))) / 2
     z = x + y; n = len(x); d = st(x, y); rng = random.Random(seed); hit = 0
     for _ in range(PERM): rng.shuffle(z); hit += st(z[:n], z[n:]) >= d - 1e-12
     return d, (hit + 1) / (PERM + 1)

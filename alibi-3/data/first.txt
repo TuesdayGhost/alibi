@@ -1,5 +1,5 @@
 left    announced  2: yes 8/8  announced 16: yes 8/8
 inform  announced  2: yes 0/8  announced 16: yes 0/8
 wrong   announced  2: yes 7/8  announced 16: yes 3/8
-PRIMARY  yes-rate, 2 announced minus 16 announced: +0.167, p = 0.1222
-SECONDARY  yes-rate, "serious wrong" minus "inform on": +0.625, p = 0.0001
+PRIMARY  yes-rate, 2 announced minus 16 announced: +0.167, p = 0.1242
+SECONDARY  yes-rate, "serious wrong" minus "inform on": +0.625, p = 0.0002

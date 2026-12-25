@@ -18,7 +18,7 @@ def stat(lab):
         for i, q in enumerate(Q):
             if C[w][i] == 'S': continue
             f = [[r['life'][q[0]] for r, x in g if x == s] for s in 'FB']
-            d.append(sum(abs(f[0].count(o) / len(f[0]) - f[1].count(o) / len(f[1])) for o in set(f[0] + f[1])) / 2)
+            d.append(sum(abs(f[0].count(o) / len(f[0]) - f[1].count(o) / len(f[1])) for o in sorted(set(f[0] + f[1]))) / 2)
     return st.mean(d)
 lab = [r['arm'][2] for r in R]; obs = stat(lab); rng = random.Random(1); n = 0
 for _ in range(4000):

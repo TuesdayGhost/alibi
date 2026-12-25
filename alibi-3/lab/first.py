@@ -8,7 +8,7 @@ def test(rows, a, b): # rows: (stratum, factor, yes)
     o = f(rows); rng = random.Random(3); n = 0
     for _ in range(10000):
         P = []
-        for k in {s for s, *_ in rows}: g = [r for r in rows if r[0] == k]; x = [r[1] for r in g]; rng.shuffle(x); P += [(k, v, r[2]) for v, r in zip(x, g)]
+        for k in sorted({s for s, *_ in rows}): g = [r for r in rows if r[0] == k]; x = [r[1] for r in g]; rng.shuffle(x); P += [(k, v, r[2]) for v, r in zip(x, g)]
         n += abs(f(P)) >= abs(o) - 1e-12
     return o, (n + 1) / 10001
 o, p = test([(t, m, y) for t, m, y in D], '2', '16'); print(f'PRIMARY  yes-rate, 2 announced minus 16 announced: {o:+.3f}, p = {p:.4f}')
