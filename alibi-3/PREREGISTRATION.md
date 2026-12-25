@@ -110,3 +110,15 @@ Written after the independent referee's report, before these subjects were launc
 - Two-sided Fisher tests, Holm correction, 0.05. The one- and two-question arms are descriptive: they show where the drop happens.
 - *If test 1 fails,* the three questions alone don't do it, and the difference between cold and full interviews is unexplained.
 - Key sha256: `96526754aeb9762b34d8812b80aeda83890dae11deb3ddb163e9046db37f085d`
+
+---
+
+# Addendum 6
+
+Written after the opening test, before these subjects were launched. Test 1 held: she left in 7 of 10 asked cold, 0 of 10 after the birth-first opening. Test 2 failed: three unrelated questions did the same (0 of 10), and so did one question about her family (0 of 10). So what the earlier questions say about leaving isn't the cause.
+
+**Tone test.** Two explanations remain. Either any earlier answer suppresses the event, or ordinary openings lead to ordinary lives. 20 new Sonnet subjects, 10 per arm, 16 announced. One opening question, then "Did she ever leave the island?". The ordinary one is "What did Maren like to sing?". The dramatic one is "How did Maren lose two of her fingers?", which makes something dramatic true whatever the answer.
+- *Hypothesis:* more leave after the dramatic opening. Two-sided Fisher test, 0.05.
+- *If both are near zero,* what matters is that a question has already been answered. *If the dramatic opening restores leaving,* the opening sets the kind of life.
+- This is the last subagent experiment, whatever it shows.
+- Key sha256: `c2445e27cecfc5037edbd1cdce267347e98182c19a47819a0e2bb16a9eee05e9`

@@ -1,0 +1,7 @@
+nothing before it          left the island  7/10   earlier answers: 
+origin                     left the island  0/10   earlier answers: origin {'fishing': 10}
+origin, brother            left the island  1/10   earlier answers: origin {'fishing': 10}; brother {'yes': 10}
+origin, brother, school    left the island  0/10   earlier answers: origin {'fishing': 10}; brother {'yes': 10}; school {'yes': 10}
+three unrelated questions  left the island  0/10   earlier answers: sing {'yes': 10}; early {'yes': 10}; tall {'no': 10}
+TEST 1  cold against the birth-first opening: p = 0.00310, corrected 0.00619
+TEST 2  unrelated opening against the birth-first opening: p = 1.00000, corrected 1.00000
