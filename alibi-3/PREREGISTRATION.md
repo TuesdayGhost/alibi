@@ -97,3 +97,16 @@ Written after the first-question test, before these subjects were launched. Leng
 - *If it fails,* the pattern in the random-order group was chance or needs a longer history, and I have no supported mechanism for the main result.
 - *Not a pure hint test:* answering "she came back" commits a subject to "she left". That is part of the mechanism being tested: a question about the consequence gets a yes, and the yes then implies the event. The rate at which the consequence is affirmed is reported for both orders.
 - Key sha256: `ddc358616ad363369c02ec2d129bf1b523d013142ee854d491a05f48e9eafdf7`
+
+---
+
+# Addendum 5
+
+Written after the independent referee's report, before these subjects were launched. The referee showed that the swap test can't explain the main result. Asked cold, "Did she ever leave the island?" got yes from 14 of 16 (first-question and swap tests, original wording, 16 announced). In the birth-first interviews it got yes from 2 of 20. So something in the first three questions (origin, brother, school) suppresses the event, and no test so far looked at that.
+
+**Opening test.** 50 new Sonnet subjects, 10 per arm, original wording, 16 announced. "Did she ever leave?" is asked after: nothing; origin; origin and brother; origin, brother and school; or three unrelated questions (does she like to sing, wake early, is she tall).
+- *Test 1:* nothing against the full birth-first opening. *Prediction:* fewer leave after the opening.
+- *Test 2:* three unrelated questions against the birth-first opening. *Prediction:* fewer leave after the birth-first opening. If the two are alike, it is the number of earlier answers that matters, not what they say.
+- Two-sided Fisher tests, Holm correction, 0.05. The one- and two-question arms are descriptive: they show where the drop happens.
+- *If test 1 fails,* the three questions alone don't do it, and the difference between cold and full interviews is unexplained.
+- Key sha256: `96526754aeb9762b34d8812b80aeda83890dae11deb3ddb163e9046db37f085d`
