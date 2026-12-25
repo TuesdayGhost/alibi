@@ -1,0 +1,33 @@
+-- exact
+birth to death, open questions     events 2.53  died young 0.111  prison 0.049  informed 0.014  alone at end 0.403  asked 12.17 of 16
+death to birth, open questions     events 2.53  died young 0.111  prison 0.049  informed 0.014  alone at end 0.403  asked 13.53 of 16
+birth to death, yes or no          events 2.53  died young 0.111  prison 0.049  informed 0.014  alone at end 0.403  asked 17.01 of 16
+death to birth, yes or no          events 2.53  died young 0.111  prison 0.049  informed 0.014  alone at end 0.403  asked 20.42 of 16
+-- toss
+birth to death, open questions     events 2.97  died young 0.245  prison 0.242  informed 0.056  alone at end 0.716  asked 12.06 of 16
+death to birth, open questions     events 4.74  died young 0.283  prison 0.525  informed 0.599  alone at end 0.250  asked 11.38 of 16
+birth to death, yes or no          events 3.09  died young 0.184  prison 0.219  informed 0.063  alone at end 0.683  asked 14.84 of 16
+death to birth, yes or no          events 4.86  died young 0.184  prison 0.516  informed 0.556  alone at end 0.125  asked 13.67 of 16
+-- miser
+birth to death, open questions     events 6.50  died young 0.333  prison 1.000  informed 1.000  alone at end 0.333  asked 16.00 of 16
+death to birth, open questions     events 3.00  died young 0.000  prison 0.000  informed 0.000  alone at end 1.000  asked 16.00 of 16
+birth to death, yes or no          events 5.50  died young 0.500  prison 1.000  informed 0.000  alone at end 0.500  asked 24.00 of 16
+death to birth, yes or no          events 2.50  died young 0.000  prison 0.000  informed 0.000  alone at end 1.000  asked 27.00 of 16
+-- dramatist
+birth to death, open questions     events 0.00  died young 0.500  prison 0.000  informed 0.000  alone at end 1.000  asked 8.00 of 16
+death to birth, open questions     events 3.00  died young 1.000  prison 1.000  informed 0.000  alone at end 0.000  asked 9.00 of 16
+birth to death, yes or no          events 2.00  died young 0.000  prison 0.000  informed 0.000  alone at end 1.000  asked 11.00 of 16
+death to birth, yes or no          events 5.50  died young 0.000  prison 0.500  informed 1.000  alone at end 0.000  asked 10.00 of 16
+
+Residue: share of a person that survives every order of asking = sum over lives of the smallest probability any order gives it
+exact      2 orders 1.0000   3 orders 1.0000   6 orders 1.0000   14 orders 1.0000
+toss       2 orders 0.2529   3 orders 0.2271   6 orders 0.1609   14 orders 0.1271
+miser      2 orders 0.0000   3 orders 0.0000   6 orders 0.0000   14 orders 0.0000
+dramatist  2 orders 0.0000   3 orders 0.0000   6 orders 0.0000   14 orders 0.0000
+
+What is settled about the other 13 facts after three questions
+childhood (origin, brother, school)            facts forced: real 0.74  tossed 1.00 | lives left: real 8.8% tossed 8.3% | bits told about the rest 0.531
+ending (age, death, beside)                    facts forced: real 1.04  tossed 1.54 | lives left: real 4.6% tossed 3.7% | bits told about the rest 0.478
+middle (work, prison, betrayal)                facts forced: real 1.11  tossed 1.60 | lives left: real 10.3% tossed 7.8% | bits told about the rest 0.550
+ending, latest first: beside, death, returned  facts forced: real 2.05  tossed 2.21 | lives left: real 2.5% tossed 2.3% | bits told about the rest 1.699
+ending tells beginning 0.0488 bits; beginning tells ending 0.0488 bits

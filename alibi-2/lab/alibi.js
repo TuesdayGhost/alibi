@@ -1,0 +1,12 @@
+// Is anyone there? Evidence for a person (whose lives follow belief q) against a coin-tosser.
+// Identity, answer by answer: evidence = log2(options) - surprise.
+const T = require('./tree.js'); const { W, N, K, L, SPLITS, lg } = T;
+const bel = { truth: W.mu, runaway: T.tilt('runaway', 1.2), faithful: T.tilt('faithful', 1.2), penitent: T.tilt('penitent', 1.5), unlucky: T.tilt('unlucky', 1.2) };
+const h2 = p => p <= 0 || p >= 1 ? 0 : -p * lg(p) - (1 - p) * lg(1 - p);
+function best(S, q, how) { const [h, t] = T.hist(S, q), [n] = T.hist(S, T.one); let b = null, bv = -1; for (let k = 0; k < K; k++) for (const X of SPLITS[k]) { let m = 0, c = 0; for (let v = 0; v < X.length; v++) if (X[v]) { m += h[k][v]; c += n[k][v]; } if (!c || c === S.length) continue; const e = h2(m / t), s = how === 'who' ? e : 1 - e; if (s > bv) { bv = s; b = { f: k, test: X, p: m / t }; } } return b; }
+function interview(q, how, depth) { // exact law of the evidence score under a real person (mu) and under the coin-tosser
+  const out = []; let worst = 0; (function rec(S, pr, pt, ev, su, d) { if (d === depth || S.length === 1) { out.push([pr, pt, ev, su]); return; } const c = best(S, q, how); if (!c) { out.push([pr, pt, ev, su]); return; }
+    const g = L.cut(W, S, W.col[c.f], c.test); let M = 0; for (const x of g) M += x.m; for (const x of g) { const qx = x.k ? c.p : 1 - c.p, s = -lg(qx); worst = Math.max(worst, Math.abs(s + lg(qx * 2) - 1)); rec(L.keep(S, W.col[c.f], x.k, c.test), pr * x.m / M, pt / 2, ev + lg(2 * qx), su + s, d + 1); } })(T.all(), 1, 1, 0, 0, 0);
+  const E = (j, k) => out.reduce((a, o) => a + o[j] * o[k], 0), pj = j => out.reduce((a, o) => a + o[j] * (o[2] > 1e-9 ? 1 : o[2] < -1e-9 ? 0 : .5), 0); return { evR: E(0, 2), suR: E(0, 3), evT: E(1, 2), R: pj(0), T: pj(1), worst }; }
+console.log('belief      manner          n   real: surprise + evidence      coin-tosser: evidence    judged "someone": real / tosser');
+for (const [b, q] of Object.entries(bel)) for (const how of ['who', 'whether']) for (const n of [4, 8, 12]) { const r = interview(q, how, n); console.log(b.padEnd(11), (how === 'who' ? 'most news' : 'least news').padEnd(12), String(n).padStart(4), `      ${r.suR.toFixed(2).padStart(6)} + ${r.evR.toFixed(2).padStart(6)} = ${(r.suR + r.evR).toFixed(2)}`, `          ${r.evT.toFixed(2).padStart(7)}`, `                ${(100 * r.R).toFixed(1).padStart(5)}% / ${(100 * r.T).toFixed(1)}%`); }

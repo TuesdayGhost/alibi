@@ -1,0 +1,21 @@
+faithful  one fact at a time           KL(belief|found) 2.589 bits   believed 63.7% found 23.5% true 12.6%   questions 14.40
+faithful  any function of two facts    KL(belief|found) 0.749 bits   believed 63.7% found 40.8% true 12.6%   questions 12.08
+faithful  any function of three facts  KL(belief|found) 0.511 bits   believed 63.7% found 47.3% true 12.6%   questions 11.74
+faithful  any grouping of lives        KL(belief|found) 0.262 bits   believed 63.7% found 50.1% true 12.6%   questions 11.83
+penitent  one fact at a time           KL(belief|found) 2.175 bits   believed 76.5% found 57.2% true 0.9%   questions 14.53
+penitent  any function of two facts    KL(belief|found) 0.565 bits   believed 76.5% found 71.0% true 0.9%   questions 13.00
+penitent  any function of three facts  KL(belief|found) 0.329 bits   believed 76.5% found 67.8% true 0.9%   questions 12.80
+penitent  any grouping of lives        KL(belief|found) 0.270 bits   believed 76.5% found 61.6% true 0.9%   questions 13.27
+a real person, any grouping: KL(truth|found) 0.000000000 found 0.9%
+runaway   one fact at a time           KL(belief|found) 3.143 bits   believed 68.7% found 36.3% true 8.0%   questions 15.39
+runaway   any function of two facts    KL(belief|found) 0.733 bits   believed 68.7% found 60.2% true 8.0%   questions 13.87
+runaway   any function of three facts  KL(belief|found) 0.454 bits   believed 68.7% found 59.6% true 8.0%   questions 13.54
+runaway   any grouping of lives        KL(belief|found) 0.266 bits   believed 68.7% found 60.1% true 8.0%   questions 13.64
+truth     one fact at a time           KL(belief|found) 1.991 bits   believed  found  true    questions 14.61
+truth     any function of two facts    KL(belief|found) 0.539 bits   believed  found  true    questions 13.34
+truth     any function of three facts  KL(belief|found) 0.317 bits   believed  found  true    questions 13.11
+truth     any grouping of lives        KL(belief|found) 0.267 bits   believed  found  true    questions 13.50
+unlucky   one fact at a time           KL(belief|found) 1.445 bits   believed 49.5% found 53.9% true 6.5%   questions 14.77
+unlucky   any function of two facts    KL(belief|found) 0.346 bits   believed 49.5% found 49.5% true 6.5%   questions 14.07
+unlucky   any function of three facts  KL(belief|found) 0.245 bits   believed 49.5% found 49.9% true 6.5%   questions 13.99
+unlucky   any grouping of lives        KL(belief|found) 0.265 bits   believed 49.5% found 51.7% true 6.5%   questions 14.40

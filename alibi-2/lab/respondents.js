@@ -1,0 +1,14 @@
+// Astra's question. How far apart are two respondents, seen through each manner of questioning? And how far apart is ONE respondent seen by two questioners?
+const T = require('./tree.js'); const { W, N, K, L } = T;
+const fwd = [...Array(K).keys()], back = [...fwd].reverse();
+// "finds the even cut": groups lives freely (any grouping), halving by weight or by count; ties broken by a fixed list order
+function free(w) { return S => null; }
+function runFree(w, resp) { const P = new Float64Array(N); (function rec(S, p) { if (S.length === 1) { P[S[0]] = p; return; } const o = [...S].sort((a, b) => w[b] - w[a] || a - b); let A = [], B = [], a = 0, b = 0; for (const i of o) if (a <= b) { A.push(i); a += w[i]; } else { B.push(i); b += w[i]; } const g = [A, B].map(X => ({ n: X.length, m: X.reduce((s, i) => s + W.mu[i], 0) })); const pr = resp(g); if (pr[0] > 0) rec(A, p * pr[0]); if (pr[1] > 0) rec(B, p * pr[1]); })([...T.all()], 1); return P; }
+const Q = { 'birth to death, open': r => T.run(T.list(fwd), r).P, 'death to birth, open': r => T.run(T.list(back), r).P, 'birth to death, yes/no': r => T.run(T.listYN(fwd), r).P, 'most news (yes/no)': r => T.run(T.efficient(W.mu), r).P, 'even cut by weight': r => runFree(W.mu, r), 'even cut by count': r => runFree(T.one, r) };
+const R = { exact: L.RESP.exact, toss: L.RESP.toss, miser: L.RESP.miser, dramatist: L.RESP.dramatist }, rn = Object.keys(R), P = {};
+for (const q in Q) for (const r of rn) P[q + r] = Q[q](R[r]);
+console.log('Distance (total variation) between two respondents, by manner of questioning. 0 = the same person, 1 = never the same life'); const pairs = []; for (let i = 0; i < 4; i++) for (let j = i + 1; j < 4; j++) pairs.push([rn[i], rn[j]]);
+console.log(''.padEnd(24), pairs.map(p => p.join('-').padStart(16)).join('')); for (const q in Q) console.log(q.padEnd(24), pairs.map(([a, b]) => T.TV(P[q + a], P[q + b]).toFixed(3).padStart(16)).join(''));
+console.log('\nDistance between two manners of questioning, for ONE respondent (largest and mean over pairs of the first four manners)'); const qn = Object.keys(Q).slice(0, 4); for (const r of rn) { const d = []; for (let i = 0; i < 4; i++) for (let j = i + 1; j < 4; j++) d.push(T.TV(P[qn[i] + r], P[qn[j] + r])); console.log(r.padEnd(10), 'max', Math.max(...d).toFixed(3), 'mean', (d.reduce((a, b) => a + b) / d.length).toFixed(3)); }
+const rd = L.reading(W, 'runaway'), pn = L.reading(W, 'penitent'), fa = L.reading(W, 'faithful'), un = L.reading(W, 'unlucky'); console.log('\nHow each respondent would be described (share of lives fitting the reading: runaway / faithful / penitent / unlucky)');
+for (const r of rn) for (const q of qn) console.log(r.padEnd(10), q.padEnd(24), [[rd, 4], [fa, 5], [pn, 3], [un, 3]].map(([x, h]) => (100 * T.mean(P[q + r], i => x[i] >= h)).toFixed(1).padStart(6) + '%').join(''));
