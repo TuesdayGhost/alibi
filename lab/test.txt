@@ -1,0 +1,6 @@
+feasible sets = brute force: 28800 checks over 82 fields
+all fields lawful
+survey L=256 simulated 0.27603 exact 0.27594
+land already there, survey L=2^6,10,14: 0.7173 0.7168 0.7188
+land already there, wander L=2^6,10,14: 0.7747 0.7729 0.7743
+four-place walk: first/third agree 0.5001  second/fourth 0.7501

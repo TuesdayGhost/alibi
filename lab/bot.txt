@@ -1,0 +1,9 @@
+only walks             budget 24 right 70.8% invented 96%  there:survey 89%  there:wander 86%  there:walk 4%
+only walks             budget 40 right 71.8% invented 100%  there:survey 88%  there:wander 85%  there:walk 0%
+only walks             budget 60 right 72.9% invented 100%  there:survey 92%  there:wander 90%  there:walk 0%
+only looks from afar   budget 24 right 76.5% invented 99%  there:survey 3%  there:wander 5%  there:walk 99%
+only looks from afar   budget 40 right 76.5% invented 99%  there:survey 3%  there:wander 5%  there:walk 99%
+only looks from afar   budget 60 right 76.5% invented 99%  there:survey 3%  there:wander 5%  there:walk 99%
+both ways              budget 24 right 88.6% invented 99%  there:survey 75%  there:wander 62%  there:walk 86%
+both ways              budget 40 right 89.8% invented 99%  there:survey 77%  there:wander 63%  there:walk 89%
+both ways              budget 60 right 91.1% invented 100%  there:survey 79%  there:wander 67%  there:walk 91%

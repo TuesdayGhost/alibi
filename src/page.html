@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alibi: was this land here before you looked?</title>
+<style>
+/*FONTS*/
+:root{
+  --sky:#a3adc6; --sky-deep:#8f9ab6; --ink:#1c1631; --ink-soft:#3b3556; --mist:#f6f6fb; --land:#241c3f; --land-line:#8d83b8;
+  --mark:#ffcf33; --panel:#eceaf3; --survey:#b8430b; --wander:#2b62b8;
+  --display:"Redaction",Georgia,serif; --text:"Commissioner",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html{background:var(--sky);color:var(--ink);scrollbar-color:var(--ink-soft) var(--sky)}
+body{margin:0;font:400 17px/1.55 var(--text)}
+::selection{background:var(--mark);color:var(--ink)}
+main{max-width:1320px;margin:0 auto;padding:clamp(20px,3vw,44px) clamp(16px,4vw,56px) 80px}
+h1{font:400 clamp(84px,13vw,176px)/.8 "Redaction";margin:0 0 .16em -.04em;letter-spacing:-.02em;cursor:default;white-space:nowrap}
+h1 span{font-family:"Redaction 100"}
+h1 span[data-r="1"]{font-family:"Redaction 70"} h1 span[data-r="2"]{font-family:"Redaction 35"} h1 span[data-r="3"]{font-family:"Redaction"}
+h2{font:400 clamp(34px,4.4vw,58px)/1.04 var(--display);margin:0 0 .35em;letter-spacing:-.01em;text-wrap:balance}
+h3{font:400 25px/1.2 var(--display);margin:0 0 .35em;text-wrap:balance}
+p{margin:0 0 1em;max-width:62ch;text-wrap:pretty}
+.ask{font:italic 400 clamp(23px,2.2vw,30px)/1.22 var(--display);max-width:18ch;margin-bottom:.8em}
+section{margin-top:clamp(72px,10vw,136px)}
+canvas{display:block;width:100%;touch-action:none}
+.hero{display:grid;grid-template-columns:minmax(290px,380px) minmax(0,1fr);gap:clamp(20px,3.4vw,56px);align-items:start}
+.field{display:grid;gap:18px;min-width:0}
+#relief{aspect-ratio:1.42;cursor:crosshair}
+.mapwrap{position:relative}
+#map{aspect-ratio:1;cursor:crosshair;width:100%}
+canvas:focus-visible,button:focus-visible,input:focus-visible+span,summary:focus-visible,a:focus-visible{outline:3px solid var(--mark);outline-offset:3px}
+fieldset{border:0;margin:0;padding:0;min-width:0}
+legend,.lab{padding:0;font-weight:600;margin-bottom:7px;font-size:15px}
+.opts{display:flex;flex-wrap:wrap;gap:0}
+.opts label{position:relative}
+.opts input{position:absolute;opacity:0;inset:0;pointer-events:none}
+.opts span,button{display:inline-flex;align-items:center;min-height:44px;padding:6px 15px;border:1.5px solid var(--ink);font:500 15.5px/1.2 var(--text);color:var(--ink);background:transparent;cursor:pointer;border-radius:0;transition:background .15s,color .15s;white-space:nowrap}
+.opts label+label span,.row button+button{margin-left:-1.5px}
+.opts span:hover,button:hover:not(:disabled){background:rgba(246,246,251,.45)}
+.opts input:checked+span{background:var(--ink);color:var(--mist)}
+button:disabled{opacity:.42;cursor:default}
+button.main{background:var(--ink);color:var(--mist)} button.main:hover:not(:disabled){background:var(--ink-soft)}
+.row{display:flex;flex-wrap:wrap} .verdict .row{gap:8px} .verdict .row button{margin:0;width:auto}
+.nb{white-space:nowrap}
+.sq{background:var(--panel);padding:18px}.sq>div+div{margin-top:20px}.sq h4{margin:0 0 8px;font:600 15.5px/1.35 var(--text)}.bar{display:grid;grid-template-columns:minmax(120px,190px) 1fr 3.2em;gap:10px;align-items:center;font-size:15px;line-height:1.25;padding:4px 0}.bar span{position:relative;height:14px;background:rgba(28,22,49,.1)}.bar i{position:absolute;inset:0 auto 0 0;width:0;background:var(--land);transition:width .35s}.bar b{text-align:right;font-variant-numeric:tabular-nums}.sq .row{align-items:center;gap:14px;margin-top:8px}.sq button:hover{background:rgba(28,22,49,.08)}
+.controls{display:flex;flex-wrap:wrap;gap:18px 34px}
+.reads{font-size:17px;min-height:3.2em;margin:0;font-variant-numeric:tabular-nums}
+.key{display:inline-block;width:.8em;height:.8em;vertical-align:-.04em;margin-right:.3em;border:1.5px solid var(--ink)}
+.k1{background:var(--mark)}.k2{background:var(--land)}.k3{background:var(--mist)}
+.note{font-size:15.5px;color:var(--ink);margin:10px 0 0}
+#strip{height:clamp(270px,38vw,430px);cursor:crosshair;margin:22px 0 14px}
+.verdict{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center;justify-content:space-between}
+#say{font:400 clamp(21px,2vw,27px)/1.3 var(--display);min-height:2.7em;margin:20px 0 0;max-width:52ch}
+details{margin-top:22px;border-top:1.5px solid var(--ink);max-width:76ch}
+details:last-of-type{border-bottom:1.5px solid var(--ink)} details+details{margin-top:0}
+summary{cursor:pointer;padding:13px 0;font-weight:600;min-height:44px}
+.finds{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(40px,5vw,72px) clamp(28px,5vw,72px);margin-top:44px;align-items:start}
+figure{margin:18px 0 0;background:var(--panel);padding:18px 18px 12px;position:relative}
+figcaption{font-weight:600;font-size:15.5px;margin-bottom:8px;line-height:1.35}
+svg{display:block;width:100%;height:auto;overflow:visible} svg text{font:500 13px var(--text);fill:var(--ink)} svg .t{fill:var(--ink-soft);font-weight:400}
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--mist);font-size:14px;line-height:1.4;padding:7px 10px;opacity:0;white-space:nowrap;font-variant-numeric:tabular-nums;z-index:2}
+table{border-collapse:collapse;font-size:15px;font-variant-numeric:tabular-nums;margin:6px 0 16px} th,td{text-align:right;padding:5px 18px 5px 0;border-bottom:1px solid var(--ink-soft)} th:first-child,td:first-child{text-align:left} th{font-weight:600}
+.scroll{overflow-x:auto}
+.key-line{white-space:nowrap}
+@media(max-width:940px){.finds>*{order:3}.finds>:first-child,#c1{order:0}#best{order:1}#c2{order:2}.hero{grid-template-columns:minmax(0,1fr)}.finds{grid-template-columns:minmax(0,1fr)}.mapwrap{max-width:420px}.ask{max-width:26ch}}
+@media(max-width:560px){.opts,.row{display:grid;grid-template-columns:1fr 1fr}.opts label+label span,.row button+button{margin-left:0}.opts span,button{width:100%;margin:0 0 -1.5px;justify-content:center;padding:6px 8px;white-space:normal;text-align:center}.opts label:nth-child(even) span,.row button:nth-child(even){margin-left:-1.5px;width:calc(100% + 1.5px)}.controls{display:grid}}
+</style>
+</head>
+<body>
+<main>
+<div class="hero">
+  <header>
+    <h1 id="title" aria-label="Alibi"></h1>
+    <p class="ask">Was this land here before you looked at it?</p>
+    <p>The land obeys one law: neighbouring places differ in height by exactly one step. Point at a place and the land tells you its height, and must never contradict itself afterwards.</p>
+    <p>It doesn’t have to have known the answer beforehand.</p>
+    <div class="mapwrap"><canvas id="map" tabindex="0" role="application" aria-label="Map of the field. Click a place to ask its height, or use the arrow keys and Enter."></canvas></div>
+    <p class="note" id="where">Click the map to look somewhere.</p>
+  </header>
+  <div class="field">
+    <canvas id="relief" aria-label="Relief of the field: white mist shows every height still possible, dark land shows heights that can no longer be otherwise."></canvas>
+    <p class="reads" id="reads" aria-live="polite"></p>
+    <div class="controls">
+      <fieldset><legend>Who answers for this land?</legend><div class="opts" id="keepers">
+        <label><input type="radio" name="k" value="toss" checked><span>A coin-tosser</span></label>
+        <label><input type="radio" name="k" value="miser"><span>A miser</span></label>
+        <label><input type="radio" name="k" value="dramatist"><span>A dramatist</span></label>
+        <label><input type="radio" name="k" value="there"><span>Nobody, it exists</span></label></div></fieldset>
+      <div><div class="lab">Look at all of it</div><div class="row">
+        <button data-g="survey">From afar, then closer</button><button data-g="walk">On foot</button><button data-g="wander">At random</button><button id="fresh">Bring back the mist</button></div></div>
+    </div>
+    <p class="note" id="who"></p>
+  </div>
+</div>
+
+<section id="game">
+  <h2>Accuse the land</h2>
+  <p>Here is a narrower land, 241 places in a line. Either it was all there before you came, or it is being made up as you look. You have 40 looks. Click to look somewhere; drag to walk, which spends one look on every step.</p>
+  <canvas id="strip" tabindex="0" role="application" aria-label="A strip of land. Click to look; drag to walk. Keyboard: arrows move, Enter looks, Shift and arrow walks."></canvas>
+  <div class="verdict">
+    <div class="row"><button class="main" id="vthere">It was already there</button><button class="main" id="vmade">It is being made up</button><button id="next">Another land</button></div>
+    <div id="left" aria-live="polite" style="font-weight:600"></div>
+  </div>
+  <p id="say" aria-live="polite"></p>
+  <details><summary>How could anyone tell?</summary>
+    <p>Not from the shape. A land that was already there may have been made up long ago, for an earlier visitor who walked it, surveyed it or wandered about, and every shape you can meet turns up in both cases.</p>
+    <p>What differs is whose looking shaped it. A made-up land is rough where <em>you</em> walked and precipitous where <em>you</em> looked from afar. A land that was there has no idea how you would come at it, so its texture up close and its drop far away fit together. Look in two different ways, in two different places, and compare.</p>
+    <p>I tested this with simple bots. One that only walked was right 72% of the time, and no walker can beat 75%. One that only looked from afar got 77%. One that did both and compared got 90%.</p></details>
+</section>
+
+<section id="found">
+  <h2>What the land gave away</h2>
+  <p>I made the coin-tosser as a toy: it picks fairly among the heights its earlier answers still allow. These results are for the one-line land unless I say otherwise, and come from exact calculation. The journal has the working and the mistakes.</p>
+  <div class="finds">
+    <div><h3>On foot, you will never catch it</h3>
+      <p>Ask step by step into open country and each answer is a fair coin: up or down. That is exactly how a land drawn at random beforehand would read. The invention is perfect until someone looks far ahead.</p>
+      <p>That holds only on a line.</p>
+      <h3 style="margin-top:1.4em">Looked at from afar, it settles itself</h3>
+      <p>A distant look commits the land to a slope, and steep slopes leave nothing to decide. Most places become certain with nobody having looked. I’ve been calling them <em>foregone</em>: facts no one witnessed and no one chose.</p>
+      <p>In a land drawn at random beforehand, a survey must ask about 72% of places however large the land is. In the made-up one the share keeps falling, as L<sup>−0.0861</sup> with a logarithmic correction.</p>
+      <p>That exponent is the Erdős–Tenenbaum–Ford constant, <span class="nb">1 − (1 + ln ln 2)/ln 2</span>. It is better known for counting how many different numbers appear in a multiplication table.</p></div>
+    <figure id="c1"><figcaption>Share of places that had to be asked, by size of the land</figcaption></figure>
+    <figure id="c2"><figcaption>How fast the number of necessary looks grows with the land, by where you look first</figcaption></figure>
+    <div id="best"><h3>There is a best way to look</h3>
+      <p>Suppose you always look a fixed fraction of the way across whatever is still unsettled. Halfway is a poor choice. The looks needed grow slowest at about one ninth of the way across: roughly L<sup>0.796</sup>, against L<sup>0.914</sup> for halfway.</p>
+      <p>I had a formula for this curve, and it keeps falling. Below a fraction of about 0.16 the real curve leaves it and turns back up, because looks that close together become a kind of walking. This is a large-land result: at 65,000 places the best fraction is still nearer a fifth.</p></div>
+    <div><h3>In a field, four places are enough</h3>
+      <p>Walk round a small square: start at one corner, take three steps, and every corner has been asked. Now compare opposite corners.</p>
+      <p>If the land was there, both pairs should agree equally often, because it can’t know which corner you began from. The coin-tosser makes the first pair agree half the time and the second pair three quarters of the time. Its last answer has to close the loop, and the seam shows.</p></div>
+    <div class="sq"><div><h4>Made up as you walk</h4><div class="bar" id="made-a"><em style="font-style:normal">First and third corner</em><span><i></i></span><b>–</b></div><div class="bar" id="made-b"><em style="font-style:normal">Second and fourth corner</em><span><i></i></span><b>–</b></div><div class="row"><button data-sq="made">Walk 200 squares</button><small id="made-n"></small></div></div>
+      <div><h4>Already there</h4><div class="bar" id="there-a"><em style="font-style:normal">First and third corner</em><span><i></i></span><b>–</b></div><div class="bar" id="there-b"><em style="font-style:normal">Second and fourth corner</em><span><i></i></span><b>–</b></div><div class="row"><button data-sq="there">Walk 200 squares</button><small id="there-n"></small></div></div></div>
+    <div><h3>A better liar is cheap</h3>
+      <p>Let the land imagine several answers and prefer those that leave more worlds possible. The more it imagines, the harder it is to catch by asking the same two questions in both orders.</p>
+      <p>Once it imagines more than a few dozen, doubling its effort roughly quadruples yours. To hold out for a million repeats it need only imagine about 190 answers each time.</p></div>
+    <div><div class="scroll"><table id="price"><thead><tr><th>Answers imagined</th><th>Trace left by order</th><th>Repeats to catch it</th></tr></thead><tbody></tbody></table></div><p class="note">Two questions, 64 steps apart, asked near-first or far-first. Repeats are for about 1% error.</p></div>
+  </div>
+</section>
+
+<section>
+  <h2>What would count as being there?</h2>
+  <p>Take a land whose answers never change and never depend on the order of the questions. A standard theorem says those answers are exactly the ones you’d get from some land fixed in advance. So an inventor that can never be caught leaves nothing for the word “invented” to describe, at least from inside.</p>
+  <p>The test has a hole, and it’s an old one. If the land was made beforehand by someone who knew where you would look, you would accuse it wrongly. No amount of looking rules that out. You have to assume your curiosity was free.</p>
+  <details><summary>The exact figures behind the charts</summary><div class="scroll"><table id="data"></table></div></details>
+  <details><summary>What this doesn’t show</summary>
+   <p>The exponents are for a line, not for the field at the top. For the field I only have simulation, and no theory. On fields from 9 to 257 places a side, the looks needed grow roughly as the 1.7th power of the side, from afar or at random. On foot about half of all places must be asked at every size.</p>
+   <p>The formulas come from a heuristic argument backed by exact numerics, not from a proof. An independent check by a second agent confirmed the main result and overturned one of my formulas, for looking at random; the journal has the details. The pieces are known mathematics; I haven’t searched the literature for this combination. None of it is evidence about the physical world.</p></details>
+</section>
+</main>
+<script>/*CORE*/</script>
+<script>const DATA=/*DATA*/;</script>
+<script>/*APP*/</script>
+</body></html>

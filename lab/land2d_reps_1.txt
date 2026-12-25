@@ -1,0 +1,6 @@
+survey L=9 asked=0.29095 local_exp=0.0000 roughness=2.213 se=0.00296
+survey L=17 asked=0.23208 local_exp=1.6739 roughness=3.912 se=0.00204
+survey L=33 asked=0.19025 local_exp=1.7132 roughness=7.258 se=0.00159
+survey L=65 asked=0.16027 local_exp=1.7526 roughness=14.047 se=0.00128
+survey L=129 asked=0.13627 local_exp=1.7659 roughness=27.373 se=0.00103
+survey L=257 asked=0.11230 local_exp=1.7209 roughness=56.484 se=0.00264

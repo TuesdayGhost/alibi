@@ -1,0 +1,16 @@
+v=0.030 exponent 0.83399
+v=0.050 exponent 0.81604
+v=0.070 exponent 0.80454
+v=0.090 exponent 0.79789
+v=0.100 exponent 0.79625
+v=0.105 exponent 0.79586
+v=0.110 exponent 0.79579
+v=0.115 exponent 0.79600
+v=0.120 exponent 0.79650
+v=0.130 exponent 0.79843
+v=0.140 exponent 0.80166
+v=0.150 exponent 0.80650
+v=0.155 exponent 0.80936
+v=0.160 exponent 0.81267
+v=0.165 exponent 0.81592
+v=0.500 exponent 0.91356

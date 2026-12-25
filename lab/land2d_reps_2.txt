@@ -1,0 +1,6 @@
+wander L=9 asked=0.35562 local_exp=0.0000 roughness=1.869 se=0.00228
+wander L=17 asked=0.27606 local_exp=1.6346 roughness=3.166 se=0.00159
+wander L=33 asked=0.21558 local_exp=1.6432 roughness=5.925 se=0.00114
+wander L=65 asked=0.17229 local_exp=1.6766 roughness=11.245 se=0.00085
+wander L=129 asked=0.13958 local_exp=1.6962 roughness=22.048 se=0.00064
+wander L=257 asked=0.11077 local_exp=1.6665 roughness=44.899 se=0.00136

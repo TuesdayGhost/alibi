@@ -1,0 +1,25 @@
+v 0.01 formula 0.54543 0.86589 0.86589 0.86698 excess@60 0.32046
+v 0.05 formula 0.68102 0.81605 0.81605 0.81594 excess@60 0.13503
+v 0.105 formula 0.76244 0.79588 0.79588 0.79586 excess@60 0.03343
+v 0.11 formula 0.76789 0.79578 0.79578 0.79576 excess@60 0.02789
+v 0.1125 formula 0.77053 0.79584 0.79583 0.79581 excess@60 0.02530
+v 0.115 formula 0.77312 0.79597 0.79597 0.79595 excess@60 0.02285
+v 0.15 formula 0.80478 0.80633 0.80633 0.80632 excess@60 0.00155
+v 0.155 formula 0.80871 0.80910 0.80922 0.80921 excess@60 0.00051
+v 0.16 formula 0.81251 0.81209 0.81240 0.81240 excess@60 -0.00011
+v 0.165 formula 0.81619 0.81521 0.81576 0.81576 excess@60 -0.00043
+v 0.17 formula 0.81976 0.81840 0.81916 0.81916 excess@60 -0.00060
+v 0.5 formula 0.91393 0.91261 0.91348 0.91348 excess@60 -0.00044
+D Y 15 251 a=0.82919 critical 0.8284271247461903
+D Y 30 376 a=0.82886 critical 0.8284271247461903
+Traceback (most recent call last):
+  File "eig2.py", line 52, in <module>
+    print("D Y",Y,len(x),"a=%.5f"%solve(fun,.82,.83),"critical",2*2**.5-2,flush=True)
+                                  ~~~~~^^^^^^^^^^^^^
+  File "eig2.py", line 25, in solve
+    f0=rad(fun(a0))[0]-1;f1=rad(fun(a1))[0]-1
+           ~~~^^^^
+  File "eig2.py", line 50, in fun
+    for v,w,Q in VS:M=M+2*w*v**a*Q
+                 ^^
+TypeError: 'NoneType' object is not iterable

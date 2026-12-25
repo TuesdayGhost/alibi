@@ -1,0 +1,14 @@
+const {chromium}=require('playwright'),assert=require('assert');const S=process.env.SHOTS||'/tmp/';
+(async()=>{const b=await chromium.launch(),u='file://'+require('path').resolve(__dirname,'../alibi.html');const net=[];
+ const mk=async o=>{const p=await b.newPage(o);p.setDefaultTimeout(5000);p.on('pageerror',e=>{console.log('PAGE ERROR',e.message);process.exitCode=1;});p.on('request',r=>{if(!/^(file|data):/.test(r.url()))net.push(r.url());});await p.goto(u);await p.waitForTimeout(500);return p;};
+ await Promise.all([
+ (async()=>{const p=await mk({viewport:{width:1200,height:850},reducedMotion:'reduce'}); // all keepers x gazes end fully settled and lawful
+  for(const k of['toss','miser','dramatist','there'])for(const g of['survey','walk','wander']){await p.check(`input[value=${k}]`,{force:true});await p.click(`[data-g=${g}]`);await p.waitForFunction(()=>__alibi.F.order.length&&__alibi.F.counts().open===0);
+   const r=await p.evaluate(()=>{const F=__alibi.F,N=65;for(let i=0;i<F.n;i++){if(i%N&&Math.abs(F.lo[i]-F.lo[i-1])!==1)return'bad';if(i>=N&&Math.abs(F.lo[i]-F.lo[i-N])!==1)return'bad';}const c=F.counts();return Math.round(100*c.fore/F.n)+'% foregone';});assert(r!=='bad');console.log(k,g,r);}})(),
+ (async()=>{const p=await mk({viewport:{width:1200,height:850}}); // keyboard, and reveal of an existing land
+  await p.evaluate(()=>{let s=1;do __alibi.deal(s++);while(!__alibi.G.there)});await p.focus('#strip');await p.keyboard.press('Enter');for(let i=0;i<10;i++)await p.keyboard.press('Shift+ArrowRight');
+  assert.equal(await p.evaluate(()=>__alibi.G.left),29);for(let i=0;i<60;i++)await p.keyboard.press('ArrowRight');await p.keyboard.press('Enter');await p.keyboard.down('Shift');for(let i=0;i<60;i++)await p.keyboard.press('ArrowRight');await p.keyboard.up('Shift');
+  console.log('looks left',await p.evaluate(()=>__alibi.G.left),'|',await p.textContent('#say'));await p.click('#vthere');await p.waitForTimeout(1500);console.log(await p.textContent('#say'));await p.locator('#game').screenshot({path:S+'reveal.png'});
+  await p.focus('#map');await p.keyboard.press('ArrowRight');await p.keyboard.press('Enter');console.log(await p.textContent('#where'));await p.click('text=The exact figures behind');await p.click('text=What this doesn');})(),
+ (async()=>{const c=await b.newContext({viewport:{width:390,height:844},hasTouch:true,isMobile:true}),p=await c.newPage();await p.goto(u);await p.waitForTimeout(400);await p.locator('#strip').scrollIntoViewIfNeeded();const q=await p.locator('#strip').boundingBox();for(const f of[.1,.5,.9])await p.touchscreen.tap(q.x+q.width*f,q.y+80);await p.waitForTimeout(700);const n=await p.evaluate(()=>__alibi.G.order??__alibi.G.L.order.length);console.log('touch looks',n);assert(n>=2&&n<=3);await p.screenshot({path:S+'mgame.png'});})()]);
+ assert.equal(net.length,0);console.log('network requests: 0');await b.close();})();
