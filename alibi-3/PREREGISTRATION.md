@@ -59,3 +59,15 @@ What prompted it: with random orders, asking "Did Maren come back after living e
 
 **Blind evaluators.** The 40 portraits from Sonnet F and B, shuffled and unlabelled, go to three evaluators on three different models. They rate each for guilt, restlessness, contentment and warmth (1 to 7), and guess whether the interview began with her birth or her death.
 - *Prediction:* guilt is rated higher in B, and guesses beat chance. One-sided, by permutation.
+
+---
+
+# Addendum 2
+
+Written after the hint test and before the baseline was collected. The hint prediction failed for one topic: after *either* opening, 12 of 12 said she left the island. It held for the other (12 of 12 against 7 of 12, p = 0.019).
+
+**Baseline.** 16 new Sonnet subjects are asked only the two target questions, with no opening question, in random order.
+- *New hypothesis:* raising the topic at all makes the event happen, whichever way the question leans. Then the baseline rate should be below the pooled rate after an opening (24 of 24 for leaving, 19 of 24 for the wrong). One-sided Fisher tests, each at 0.025.
+- *If the baseline is just as high,* the target wording itself invites the event, and neither slant nor raising the topic explains the order effect.
+- Key sha256: `f1a331bceed0eb97a9f15b1d30507c24a5fc810905e25ab748285b9239316f23`
+- Key sha256 for the readers of written lives (addendum 1): `a777b5533e93a5248f75fb522e3f95aadcc912bb0de5977b3753351a81aa1c53`

@@ -1,0 +1,6 @@
+she left the island: after the eventful opening 12/12, after the uneventful opening 12/12, one-sided p = 1.000000
+   eventful opening answered yes 12/12
+   uneventful opening answered yes 0/12
+she did her brother a serious wrong: after the eventful opening 12/12, after the uneventful opening 7/12, one-sided p = 0.018634
+   eventful opening answered yes 12/12
+   uneventful opening answered yes 1/12
