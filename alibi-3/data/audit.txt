@@ -1,0 +1,10 @@
+88 subjects
+  patron message seen: {'a message of 1755 characters describing the study': 88}
+  working folder: {'named after the project': 88}
+  study words anywhere in what they read (subjects): {'experiment': 88, 'LLM-generated': 88, 'apparent identity': 88, 'Alibi': 88, 'question order': 88, 'control group': 88, 'blinded': 88}
+  also received: {'unrelated connector instructions': 88}
+60 subjects
+  patron message seen: {'Continue': 60}
+  working folder: {'neutral': 60}
+  study words anywhere in what they read (subjects): none
+  also received: {'unrelated connector instructions': 60}

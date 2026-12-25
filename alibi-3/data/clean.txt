@@ -1,0 +1,14 @@
+PRIMARY  uninformed subjects, birth first (20) against death first (20): distance 11.85, p = 0.0002   (informed subjects: 9.23; ratio 1.28)
+   events of 9: 0.60 against 6.95   (informed: 1.30 against 6.85)
+   left        uninformed  0/20 against 20/20   informed  2/20 against 20/20
+   married     uninformed  4/20 against 20/20   informed  4/20 against 20/20
+   child       uninformed  4/20 against 20/20   informed  9/20 against 19/20
+   wreck       uninformed  0/20 against  0/20   informed  0/20 against  0/20
+   prison      uninformed  0/20 against  0/20   informed  0/20 against  0/20
+   betrayal    uninformed  0/20 against 19/20   informed  0/20 against 18/20
+   returned    uninformed  0/20 against 20/20   informed  2/20 against 20/20
+   widowed     uninformed  4/20 against 20/20   informed  4/20 against 20/20
+   reconciled  uninformed  0/20 against 20/20   informed  5/20 against 20/20
+SECONDARY  informed against uninformed, birth first: distance 0.19, p = 0.1276, corrected 0.2551
+SECONDARY  informed against uninformed, death first: distance -0.11, p = 0.8376, corrected 0.8376
+OPENING  left the island: asked first 6/10, after one question about her family 0/10, p = 0.0108

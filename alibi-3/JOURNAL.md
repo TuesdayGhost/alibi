@@ -1,7 +1,7 @@
 # Journal
 
 ## 1. Can subagents be experimental subjects?
-**Yes, for comparing groups. No, for claims about untouched subjects.** I checked the raw records of what each subagent receives.
+**Yes, if the patron's latest message says nothing about the study.** At first it did, so the first 364 subjects were informed. A later rerun fixed that (section 7). I checked the raw records of what each subagent receives. This table describes the first 364.
 
 | Concern | Finding |
 |---|---|
@@ -12,12 +12,12 @@
 | Reproducibility | Statistical only. No seed or temperature control |
 | Independence | Separate contexts, same weights. Evaluators and referee are also Claude |
 
-Every group got the same contamination, so it can't create a difference between groups by itself. It could still change how subjects respond to order. Only clean subjects can settle that.
+Every group got the same contamination, so it can't create a difference between groups by itself. It could still change how subjects respond to order. The rerun in section 7 tests that.
 
 ## 2. Method
 - Each question is a page. Each answer opens a different page with a random name, so the page a subject opens **is** its answer, and nobody has to interpret text.
 - Options are shuffled for each subject. Groups were assigned at random, and a fingerprint of each key was committed before launch.
-- 364 subjects, including 6 pilots kept out of all tests. No exclusions. Four more subagents wrote lives, one coded them, three rated portraits.
+- 364 subjects in the first stage, including 6 pilots kept out of all tests. The rerun added 60 and one pilot. No exclusions. Four more subagents wrote lives, one coded them, three rated portraits.
 
 ## 3. Results
 
@@ -60,7 +60,25 @@ Alibi II's improviser tosses fair coins. It predicted that asking backwards give
 - One script gave a slightly different p-value on each run, and one output had no script. `reproduce.sh` caught both.
 - The Opus and Haiku groups were registered at the start but ran late, after the swap test.
 
-## 7. Next
-1. **Clean subjects, free.** The contamination is the *latest* message from the patron. After a neutral one, such as "Continue.", new subagents wouldn't see the study described, and the main experiment could be repeated.
-2. **The API version** in [`api/DESIGN.md`](api/DESIGN.md), above all the fork: the same interview, rewound and continued two ways.
-3. **Models from other companies.** Everything here comes from one family.
+## 7. The rerun with uninformed subjects
+The patron then sent one word, "Continue". That became the only message new subagents could see, so I registered a rerun (addendum 7) and launched 60 more Sonnet subjects from a folder not named after the project. An audit of their records found no word about the study in any of the 60, against all 88 in the original main experiment.
+
+| | Uninformed | Informed (first run) |
+|---|---:|---:|
+| Distance between birth first and death first | **11.85**, p = 0.0002 | 9.23, p = 0.0002 |
+| Big events, birth first | 0.6 of 9 | 1.3 of 9 |
+| Big events, death first | 7.0 of 9 | 6.9 of 9 |
+| Informed on her brother, birth first / death first | 0 / 19 of 20 | 0 / 18 of 20 |
+
+- **Knowing about the study did not produce the effect.** All three registered predictions held.
+- Comparing informed with uninformed subjects in the same order finds no significant difference (corrected p = 0.26 and 0.84). With 20 in a group that doesn't prove there is none. The larger distance isn't evidence that knowing weakened the effect either: I didn't test that, and the two runs happened at different times.
+- **The opening effect held too.** She left the island in 6 of 10 when that came first and 0 of 10 after one question about her family, p = 0.011.
+- "Patient" is in 20 and 19 of 20 portraits. Words of guilt, mercy or betrayal are in 0 and 20 of 20. (Counted afterwards, not registered.)
+
+**Not repeated with uninformed subjects:** Opus and Haiku, settling her life first, and the test of consequences creating causes.
+
+**Still not neutral:** every subject also had a system prompt about status lines, and instructions for unrelated connectors.
+
+## 8. Next
+1. **The API version** in [`api/DESIGN.md`](api/DESIGN.md), above all the fork: the same interview, rewound and continued two ways.
+2. **Models from other companies.** Everything here comes from one family.

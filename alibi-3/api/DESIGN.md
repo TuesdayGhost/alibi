@@ -26,6 +26,8 @@ It does **not** add a random seed or a temperature setting: the API has no seed,
 | `worlds` | Is it only Maren? Six women, six places | 30 per group, 3 models |
 | `fork` | Same past, different next question: does the past change? | 30 interviews, 20 continuations each, 3 models |
 
+**`brief` can now be skipped.** Sixty subagents who couldn't read about the study gave the same result as the informed ones (journal, section 7). Without `brief` the pilot is about $48 at normal price and core about $146 in batches.
+
 **Models:** Haiku 5.5, Sonnet 5.6 and Opus 5.6, so results can be compared with the subagents, plus Fable 5.2 for `order` only, because it costs twice as much as Opus.
 
 **What the sizes can detect** (80% power, 5% level, answers near 50%): 60 per group, a gap of 26 points on one question. 150 per group, 16 points. The 12 swap pairs together, 9 points per model. The main effect is so large that 20 per group already showed it. The larger groups are for the controls, where the interesting result may be "no difference".
@@ -66,7 +68,7 @@ Tests in `analyse.py`, fixed now. Holm correction across models within each stud
 6. `fork`: with an identical past, asking about forgiveness first raises informing.
 7. `opening`: events are more common cold than after an ordinary opening, and more common after a dramatic opening than an ordinary one. The first was found with subagents for one event. The second was not shown (4 of 10 against 0 of 10, p = 0.087).
 
-**What would count against me:** 3 failing means the subagent finding doesn't hold in clean subjects. 5, 6 and 7 failing means the order effect is real but my explanation for it is wrong.
+**What would count against me:** 3 failing means the subagent finding doesn't hold outside the subagent setting. 5, 6 and 7 failing means the order effect is real but my explanation for it is wrong.
 
 ## Running it
 ```bash

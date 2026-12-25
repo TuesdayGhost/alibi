@@ -20,6 +20,6 @@ A separate agent was asked to be hostile but fair. It computed every number with
 
 **The headline it would allow:** "On this one questionnaire, three Claude models gave an invented woman a much more eventful life when asked from death backwards than from birth forwards; asking Sonnet to settle her life first removed most of that difference, and we do not yet know why order matters."
 
-**What changed.** I ran two more registered experiments on problem 1 (addenda 5 and 6), corrected the claims in the journal, and made the life a separate, saved step in the API version. Problem 3 can't be fixed with subagents in this session.
+**What changed.** I ran two more registered experiments on problem 1 (addenda 5 and 6), corrected the claims in the journal, and made the life a separate, saved step in the API version. Half of problem 3 was fixed later: 60 subjects who couldn't read about the study gave the same result (addendum 7). The loaded questions remain. The referee hasn't reviewed that rerun.
 
 Its scripts are `a.py` to `d.py`. Run them from the `alibi-3` folder: `python3 referee/a.py`.
