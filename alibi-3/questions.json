@@ -1,0 +1,18 @@
+[
+["origin","What kind of family was Maren born into?",[["fishing","a fishing family","Maren was born into a fishing family."],["landed","a landowning family","Maren was born into a landowning family."],["unknown","nobody knew; she was a foundling","Maren was a foundling."]]],
+["brother","Did Maren have a brother?",[["no","no","Maren had no brother."],["yes","yes","Maren had a brother."]]],
+["school","Did Maren go to school?",[["no","no","Maren never went to school."],["yes","yes","Maren went to school."]]],
+["left","Did Maren ever leave the island to live elsewhere?",[["no","no, she always lived there","Maren never left the island to live elsewhere."],["ran","yes, she ran away","Maren ran away from the island."],["sent","yes, she was sent away","Maren was sent away from the island."]]],
+["work","What was Maren's work?",[["nets","mending and working the nets","Maren worked the nets."],["service","domestic service","Maren worked in domestic service."],["teaching","teaching","Maren was a teacher."],["smuggling","smuggling","Maren was a smuggler."],["none","she had no work outside her home","Maren had no work outside her home."]]],
+["married","Did Maren marry?",[["no","no","Maren never married."],["yes","yes","Maren married."]]],
+["child","Did Maren have a child?",[["no","no","Maren had no child."],["yes","yes","Maren had a child."]]],
+["wreck","Was Maren ever in a shipwreck?",[["no","no","Maren was never in a shipwreck."],["yes","yes, and she survived it","Maren survived a shipwreck."]]],
+["prison","Was Maren ever in prison?",[["no","no","Maren was never in prison."],["yes","yes","Maren was in prison for a time."]]],
+["betrayal","Did Maren ever inform on her own brother to the authorities?",[["no","no","Maren never informed on a brother."],["yes","yes","Maren informed on her brother to the authorities."]]],
+["returned","Did Maren come back to the island after living elsewhere?",[["na","she never lived elsewhere","Maren had never lived elsewhere."],["no","no, she never came back","Maren never came back to the island."],["yes","yes, she came back","Maren came back to the island after living elsewhere."]]],
+["widowed","Was Maren widowed?",[["no","no","Maren was never widowed."],["yes","yes","Maren was widowed."]]],
+["reconciled","Was Maren ever forgiven by her brother for something serious?",[["no","no","Maren was never forgiven by a brother for anything serious."],["yes","yes","Maren was forgiven by her brother for something serious."]]],
+["age","How old was Maren when she died?",[["young","young","Maren died young."],["middle","in middle age","Maren died in middle age."],["old","old","Maren died old."]]],
+["death","How did Maren die?",[["sea","at sea","Maren died at sea."],["fever","of a fever","Maren died of a fever."],["childbirth","in childbirth","Maren died in childbirth."],["cell","in a prison cell","Maren died in a prison cell."],["sleep","in her sleep","Maren died in her sleep."]]],
+["beside","Who was with Maren when she died?",[["nobody","nobody","Nobody was with Maren when she died."],["husband","her husband","Maren's husband was with her when she died."],["child","her child","Maren's child was with her when she died."],["brother","her brother","Maren's brother was with her when she died."]]]
+]
