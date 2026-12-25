@@ -1,0 +1,13 @@
+1. foregone %, mean (s.e.), same seeds across keepers
+survey  toss 83.84 (0.77)   miser 20.56 (0.13)   dramatist 99.60 (0.09)
+wander  toss 82.39 (0.46)   miser 39.96 (0.14)   dramatist 94.32 (0.27)
+walk    toss 48.36 (0.32)   miser 48.36 (0.32)   dramatist 48.36 (0.32)
+
+2. on foot: is it the same statistic, or the same land?
+lands identical in all 4225 places: 50 of 50 seeds.  menu sizes ever offered on foot: { '2': 109033 }
+independent seeds instead: 48.32 +- 0.27   49.03 +- 0.30   48.28 +- 0.24
+menu sizes offered from afar: { '2': 5302, '3+': 1365 }
+
+3. keepers who can see consequences: pick the answer leaving most (or fewest) places open. Still on foot.
+seeing miser      foregone on foot 0.00 (0.00)
+seeing dramatist  foregone on foot 65.04 (0.52)

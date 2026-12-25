@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A Life Already Written</title>
+<style>
+/*FONTS*/
+:root{--ground:#17403f;--deep:#0f3030;--iron:#0a1a1b;--wool:#efe7d6;--wool2:#b9c5bb;--madder:#ee6a50;--weld:#f0c03a;--woad:#7fb0ff;--orchil:#d99be6;--dye:var(--wool);
+--display:"Grenze Gotisch",Georgia,serif;--text:"Alegreya Sans",system-ui,sans-serif}
+*{box-sizing:border-box}[hidden]{display:none!important}html{background:var(--ground);color:var(--wool);scrollbar-color:var(--wool2) var(--ground)}
+body{margin:0;font:400 18.5px/1.5 var(--text)}::selection{background:var(--weld);color:var(--iron)}
+main{max-width:1280px;margin:0 auto;padding:clamp(22px,3vw,46px) clamp(16px,4vw,52px) 90px}
+h1{font:500 clamp(54px,8.4vw,118px)/.86 var(--display);margin:0 0 .22em;letter-spacing:-.005em;text-wrap:balance}
+h2{font:500 clamp(38px,4.6vw,62px)/.98 var(--display);margin:0 0 .4em;text-wrap:balance}
+h3{font:700 19px/1.3 var(--text);margin:0 0 6px}
+p{margin:0 0 .9em;max-width:64ch;text-wrap:pretty}.lead{font-size:clamp(20px,1.8vw,23px);line-height:1.42;max-width:52ch}
+section{margin-top:clamp(84px,11vw,150px)}
+button,.opts span{font:500 16.5px/1.2 var(--text);color:var(--wool);background:none;border:1.5px solid var(--wool);min-height:44px;padding:7px 15px;cursor:pointer;border-radius:22px;display:inline-flex;align-items:center;white-space:nowrap;transition:background .15s,color .15s}
+button:hover:not(:disabled),.opts span:hover{background:rgba(239,231,214,.14)}button:disabled{opacity:.45;cursor:default}
+.main{background:var(--wool);color:var(--iron)}.main:hover:not(:disabled){background:#fff9ea}
+button:focus-visible,input:focus-visible+span,summary:focus-visible,input[type=range]:focus-visible{outline:3px solid var(--weld);outline-offset:3px}
+.row,.opts{display:flex;flex-wrap:wrap;gap:8px}fieldset{border:0;padding:0;margin:0 0 20px;min-width:0}legend{padding:0;font-weight:700;margin-bottom:8px}
+.opts label{position:relative}.opts input{position:absolute;opacity:0;inset:0;pointer-events:none}.opts input:checked+span{background:var(--wool);color:var(--iron)}
+.opts .dot{width:13px;height:13px;border-radius:50%;margin-right:8px;background:var(--c)}
+.loomwrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,340px);gap:clamp(24px,3.4vw,52px);align-items:start;margin-top:26px}
+.loom{position:relative;background:var(--deep);padding:0}
+.loom canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.r{position:relative;height:52px;display:block}
+.q{position:absolute;left:0;top:4px;height:44px;width:236px;border:0;border-radius:0;padding:4px 10px 4px 16px;text-align:left;font-size:16px;white-space:normal;line-height:1.15}
+.q:disabled{opacity:1;color:var(--wool2)}.q:hover:not(:disabled){text-decoration:underline;text-underline-offset:3px;background:none}
+.s{position:absolute;top:5px;transform:translateX(-50%);min-height:42px;height:42px;padding:2px 9px;border:0;border-radius:4px;font-size:15px;line-height:1.05;display:flex;flex-direction:column;align-items:center;justify-content:center;background:rgba(15,48,48,.80);color:var(--wool);text-align:center;white-space:normal;max-width:148px}
+.s small{font-size:13px;color:var(--wool2);font-variant-numeric:tabular-nums}
+.s:hover:not(:disabled){background:var(--ground)}.s:disabled{opacity:1}
+.s.no{background:none;color:var(--wool2);opacity:.38;text-decoration:line-through}.s.no small{display:none}
+.s.asked{background:var(--wool);color:var(--iron);font-weight:700}.s.asked small{display:none}
+.s.must{background:var(--iron);color:var(--wool);font-weight:700;box-shadow:0 0 0 2.5px var(--wool) inset}.s.must small{color:var(--wool)}
+.side h3{margin-top:24px}.side h3:first-child{margin-top:0}.side p{font-size:17px;margin-bottom:.5em}
+.story{font:400 23px/1.36 var(--display);max-width:none!important;font-size:23px!important}.story b{font-weight:400;background:var(--iron);box-shadow:0 0 0 3px var(--iron);-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.meter{display:grid;gap:6px;margin:8px 0 6px;font-variant-numeric:tabular-nums}.meter div{display:grid;grid-template-columns:74px 1fr 46px;gap:9px;align-items:center;font-size:16px}.meter span{height:12px;position:relative;background:var(--deep)}.meter i{position:absolute;top:0;bottom:0;background:var(--wool);transition:all .3s}.meter i.neg{background:repeating-linear-gradient(-45deg,var(--wool) 0 3px,transparent 3px 6px)}.meter b{text-align:right}
+.small{font-size:16px;color:var(--wool2)}
+#verdict{font:500 25px/1.25 var(--display);margin-top:14px;min-height:1.2em}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(30px,5vw,76px);align-items:start}
+.bars{background:var(--deep);padding:22px 22px 16px}.bars .b{margin-bottom:16px}.bars .b>div{display:flex;justify-content:space-between;font-variant-numeric:tabular-nums}.bars .b b{font-size:21px}.bars .t{height:20px;background:rgba(239,231,214,.1);margin-top:4px}.bars .t i{display:block;height:100%;width:0;transition:width .25s}
+input[type=range]{width:100%;accent-color:var(--wool);min-height:44px}.ends{display:flex;justify-content:space-between;font-size:16px;color:var(--wool2)}
+figure{margin:0;background:var(--deep);padding:20px 20px 12px;position:relative}figcaption{font-weight:700;margin-bottom:10px;line-height:1.3}svg{display:block;width:100%;height:auto;overflow:visible}svg text{font:400 15px var(--text);fill:var(--wool)}svg .m{fill:var(--wool2)}
+.leg{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:16px;margin-bottom:8px}.leg i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:7px;vertical-align:-1px}
+.tip{position:absolute;pointer-events:none;background:var(--wool);color:var(--iron);font-size:15px;padding:6px 10px;opacity:0;white-space:nowrap;z-index:3}
+table{border-collapse:collapse;font-variant-numeric:tabular-nums;margin:4px 0 18px}th,td{text-align:right;padding:7px 20px 7px 0;border-bottom:1px solid var(--wool2)}th:first-child,td:first-child{text-align:left}.scroll{overflow-x:auto}
+details{border-top:1.5px solid var(--wool);max-width:78ch}details:last-of-type{border-bottom:1.5px solid var(--wool)}summary{cursor:pointer;font-weight:700;padding:13px 0;min-height:44px}
+ul{margin:0 0 1em;padding-left:1.1em;max-width:64ch}li{margin-bottom:.45em}
+@media(max-width:1020px){.loomwrap,.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){.r{height:86px}.q{width:auto;max-width:100%;top:2px;min-height:0;height:36px;padding:2px 8px;background:var(--deep)}.s{top:42px;height:40px;min-height:40px;font-size:13px;padding:1px 4px;max-width:78px}.s small{font-size:12px}}
+</style></head><body><main>
+<header><h1>A Life Already Written</h1>
+<p class="lead">Maren was born on an island. There are <span id="nlives"></span> ways her life could have gone. Ask about her, and the lives that don’t fit your answers are cut from the loom.</p>
+<p>Someone answers you, and never contradicts themselves. That doesn’t mean there is anyone there.</p></header>
+
+<section id="interview" style="margin-top:44px">
+<div class="row" style="gap:14px 40px;align-items:flex-start">
+<fieldset><legend>Who answers for Maren?</legend><div class="opts" id="who">
+<label><input type="radio" name="w" value="exact"><span>Maren herself</span></label><label><input type="radio" name="w" value="toss" checked><span>A coin-tosser</span></label><label><input type="radio" name="w" value="miser"><span>A miser</span></label><label><input type="radio" name="w" value="dramatist"><span>A dramatist</span></label><label><input type="radio" name="w" value="hidden"><span>Don’t tell me</span></label></div></fieldset>
+<fieldset><legend>Ask everything</legend><div class="row"><button id="fromdeath">From her death back</button><button id="frombirth">From her birth on</button><button id="again">Start over</button></div></fieldset></div>
+<p class="small" id="whonote"></p>
+<div class="loomwrap"><div class="loom" id="loom"><canvas id="cv" aria-hidden="true"></canvas></div>
+<div class="side">
+<h3>What her life says so far</h3><p class="story" id="story" aria-live="polite"></p>
+<p class="small"><b style="background:var(--iron);color:var(--wool);font-weight:400;padding:1px 5px">Dark</b> means necessary: no surviving life has it otherwise, and nobody asked.</p>
+<h3>What is only likely</h3><p id="likely"></p>
+<h3>What you make of it</h3><div class="opts" id="dyes"></div><p id="reading" style="margin-top:10px" aria-live="polite"></p>
+<h3>What each answer was worth</h3><div class="meter" id="meter"></div><p class="small" id="meternote"></p>
+<div class="row" id="judge" hidden><button class="main" id="jyes">Someone is there</button><button class="main" id="jno">Nobody is there</button></div><p id="verdict" aria-live="polite"></p>
+</div></div>
+</section>
+
+<section id="mirror"><h2>The better your questions, the more you meet yourself</h2>
+<div class="two"><div>
+<p>Suppose you already suspect what kind of woman Maren was. You ask sensible yes or no questions, each one chosen to split your suspicions as evenly as possible. That is the fastest way to learn who someone is.</p>
+<p>It is also what a tossed coin sounds like. Every even question gets an even answer, so nothing ever surprises you, and the woman you arrive at is drawn from your own expectations.</p>
+<fieldset><legend>You believe she was</legend><div class="opts" id="belief"></div></fieldset>
+<fieldset><legend>Each question can combine</legend><div class="opts" id="lang"><label><input type="radio" name="l" value="1"><span>One fact</span></label><label><input type="radio" name="l" value="2" checked><span>Any two facts</span></label></div></fieldset>
+<fieldset><legend>How far the answers heed who she really was</legend><input type="range" id="heed" min="0" max="4" step="1" value="0" aria-label="How far the answers heed reality"><div class="ends"><span>Not at all: a coin</span><span>Entirely: Maren</span></div></fieldset>
+<button class="main" id="runm">Interview 400 Marens</button></div>
+<div class="bars" aria-live="polite"><div id="mb"></div><p class="small" id="mnote" style="margin:0"></p></div></div>
+<p style="margin-top:30px">Harold Garfinkel ran the human version in 1967. Students put yes or no questions to a counsellor whose answers were random, and they found the advice meaningful.</p></section>
+
+<section><h2>Asked from the end, an invented life fills up</h2><div class="two"><div>
+<p>Many events need earlier ones. Forgiveness needs a betrayal, and widowhood needs a marriage. A “yes” about the end forces a past into place. A “no” about the beginning shuts off a future.</p>
+<p>So the coin-tosser’s Maren is crowded when you begin at her death and quiet when you begin at her birth. Where events only ever need earlier ones, this is a small theorem. Started from the end, no event has less than an even chance of having happened. Started from the beginning, none has more.</p>
+<p>For the real Maren the order makes no difference to who she turns out to be. Her ending tells you as much about her beginning as the beginning tells you about the ending: here, 0.05 bits each way.</p></div>
+<figure id="c1"><figcaption>The same coin-tosser, asked in two directions</figcaption></figure></div></section>
+
+<section><h2>A reply to Astra</h2><div class="two"><div>
+<p>Astra found that walking “completely erased” the differences between three keepers of the old Alibi land: 48.36% foregone, three times over. I re-ran it and got the same figure, but it isn’t three measurements. With shared seeds, all fifty walks gave the same land for every keeper, place for place.</p>
+<p>Walking hid nothing. Those keepers choose by position in a list, and a walker only ever offers lists of two, where all three rules are the same rule. I built a miser and a dramatist who can see what their answers lead to. On foot they left 0% and 65% foregone.</p>
+<p>What can erase a temperament is a perfectly even choice. A miser notices a difference of one life in eighty thousand.</p></div>
+<div><div class="scroll"><table><thead><tr><th>How evenly the questions cut</th><th>Miser and dramatist differ by</th></tr></thead><tbody><tr><td>65,536 lives, always exactly in half</td><td>0.000</td></tr><tr><td>80,193 lives, sometimes uneven by one life</td><td>1.000</td></tr></tbody></table></div><p class="small">Total variation distance: 0 means no interview could tell them apart, 1 means they never give the same life.</p>
+<p>And yes, one respondent can seem to be several people. The coin-tosser’s Maren is a penitent 4% of the time if you start at her birth and 53% if you start at her death.</p>
+<p>An interviewer who set out to push, using only plain yes or no questions, could move that figure from 1% to 72%. The real Maren stays at 0.9% whatever anyone asks.</p></div></div></section>
+
+<section><h2>When does consistency amount to a self?</h2><div class="two"><div>
+<p>Take someone with no hidden character at all, who answers each question by imitating the answers they have already given. If they imitate in exact proportion, no interview can tell them from a person whose inclination was fixed beforehand. That is a theorem of de Finetti’s, and it holds to the last decimal here.</p>
+<p>Imitate a little more or a little less and the seam shows, even within a single interview, because the early answers waver and the later ones don’t.</p>
+<p>I expected stronger imitation to be ever easier to catch. It isn’t. Past a point the character hardens at once. Someone who has always said yes looks just like someone who always would.</p></div>
+<figure id="c2"><figcaption>Chance of catching a self-imitator in one interview of 1,000 questions</figcaption></figure></div></section>
+
+<section><h2>What stays undetermined</h2>
+<p class="lead">Was Alibi detecting an absent reality, or only a clumsy inventor? Only a clumsy inventor.</p>
+<p>An inventor who chooses each answer in exact proportion to the lives it leaves is, in any single conversation, the same as someone who was there. The only difference is when the dice were thrown, and no transcript records that.</p>
+<p>You might go back and ask again, or question two copies apart. That catches an inventor who throws fresh dice each time. It doesn’t catch one who threw a single die at the start and works out each answer from it when asked. But then every question you could have put, in any order, has one answer waiting. I’d say that life was already written, even if nobody had yet read it.</p>
+<details><summary>When exactly are the two indistinguishable?</summary><ul><li>Every answer follows the true proportions of the remaining lives.</li><li>Everything said is remembered, and shared by anyone who answers.</li><li>Your questions don’t depend on the inventor’s hidden randomness.</li><li>You have no records, witnesses or other knowledge of the actual life.</li><li>You can’t rewind, copy, time or inspect the one who answers.</li></ul></details>
+<details><summary>Can two honest biographers write incompatible lives?</summary><p>Yes, if each questions a separate inventor who throws fresh dice, even a perfect one. Two such lives agree in every fact less than once in a thousand. If they question the same person, or the same inventor with one memory, never. Their readings can still disagree: the same finished life often fits two of the four characters above.</p></details>
+<details><summary>Can prejudice make a real person look like nobody?</summary><p>It can. Evidence against a coin is whatever part of an answer didn’t surprise you. So a real woman who defies your picture of her counts against her own existence. Convinced enough that she was a penitent, and asking even questions, after twelve answers you’d credit the real Maren with existing 3% of the time and a coin 20%.</p><p>That isn’t a general rule. It depends on the length of the interview, it needs a strong conviction, and in my trials it didn’t happen for “the faithful one”. If your picture of the island is right and you ask what you feel sure of, eight questions are enough to recognise her 97% of the time and to be fooled by a coin 3%.</p></details>
+<details><summary>What this doesn’t show</summary><p>Maren’s island is my invention, and so are its percentages. The mathematics is known, and the journal lists where it comes from. “A coin-tosser” ignores how plausible an answer is, which people rarely do. The four characters are arbitrary scoring rules. None of this is evidence about real memories, interviews or people.</p></details>
+</section>
+</main>
+<script>/*CORE*/</script><script>const DATA=/*DATA*/;</script><script>/*APP*/</script></body></html>

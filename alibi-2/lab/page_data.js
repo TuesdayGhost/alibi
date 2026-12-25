@@ -1,0 +1,8 @@
+// Numbers the page quotes, computed here so that none is typed by hand. Writes page-data.json.
+const T = require('./tree.js'), fs = require('fs'); const { W, N, K, F, L } = T; const c = id => W.col[F[id]];
+const fwd = [...Array(K).keys()], A = T.run(T.list(fwd), L.RESP.toss).P, B = T.run(T.list([...fwd].reverse()), L.RESP.toss).P;
+const traits = [['Informed on her brother', i => c('betrayal')[i]], ['Was in prison', i => c('prison')[i]], ['Died young', i => c('age')[i] === 0], ['Was wrecked', i => c('wreck')[i]], ['Had a child', i => c('child')[i]], ['Nobody beside her at the end', i => c('beside')[i] === 0]];
+const order = traits.map(([n, f]) => [n, T.mean(A, f), T.mean(B, f), T.mean(W.mu, f)]);
+const r = L.rng(21), py = (k, m, g) => { const y = (1 + k) ** g, n = (1 + m - k) ** g; return y / (y + n); };
+const self = []; for (let g = 0; g <= 4.001; g += .25) { const n = 1000, R = 4000; let hit = 0, set = 0; for (let i = 0; i < R; i++) { const s = new Uint8Array(n); let k = 0; for (let m = 0; m < n; m++) if (r() < py(k, m, g)) { s[m] = 1; k++; } if (k >= 900 || k <= 100) set++; const mi = k * 2 <= n ? 1 : 0, q = mi ? k : n - k; if (!q) continue; let t = 0; for (let j = 0; j < n; j++) if (s[j] === mi) t += j + 1; if (Math.abs(t - q * (n + 1) / 2) / Math.sqrt(q * (n - q) * (n + 1) / 12) > 1.96) hit++; } self.push([g, hit / R, set / R]); }
+fs.writeFileSync(__dirname + '/page-data.json', JSON.stringify({ lives: N, order, self })); console.log(order.map(x => x[0] + ' ' + x.slice(1).map(v => (100 * v).toFixed(1)).join(' / ')).join('\n')); console.log(self.map(x => x.map(v => +v.toFixed(3)).join(':')).join('  '));

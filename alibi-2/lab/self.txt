@@ -1,0 +1,25 @@
+1. Exact check, 10 questions: do sequences with the same number of yeses all have the same probability? (largest ratio)
+   imitation 0: 1.000
+   imitation 0.5: 1.690
+   imitation 1: 1.000
+   imitation 1.5: 3.069
+   imitation 2: 12.713
+   imitation 1 against a hidden inclination drawn uniformly: relative error 1.8e-15
+
+2. One person, one interview: chance of being caught, at a 5% false-alarm rate. Statistic: average position of the rarer answer, against all orderings of the same answers.
+   imitation 0    n=20: 4.8%   n=50: 5.1%   n=200: 4.8%   n=1000: 5.4%
+   imitation 0.5  n=20: 6.7%   n=50: 8.6%   n=200: 13.5%   n=1000: 17.8%
+   imitation 1    n=20: 3.8%   n=50: 4.6%   n=200: 4.7%   n=1000: 4.3%
+   imitation 1.25 n=20: 2.9%   n=50: 4.7%   n=200: 19.7%   n=1000: 63.8%
+   imitation 1.5  n=20: 2.2%   n=50: 8.7%   n=200: 37.6%   n=1000: 58.2%
+   imitation 2    n=20: 2.5%   n=50: 11.7%   n=200: 26.1%   n=1000: 29.7%
+   imitation 3    n=20: 1.8%   n=50: 5.3%   n=200: 6.8%   n=1000: 6.8%
+
+3. How settled a character looks: share of people whose answers are at least 90% one way, after 200 questions
+   imitation 0    0.0%
+   imitation 0.5  0.0%
+   imitation 1    20.4%
+   imitation 1.25 57.9%
+   imitation 1.5  81.0%
+   imitation 2    96.8%
+   imitation 3    100.0%

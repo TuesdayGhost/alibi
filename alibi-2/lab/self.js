@@ -1,0 +1,14 @@
+// When does consistency with yourself amount to having a self?
+// One person, n interchangeable yes/no questions about a trait. After k yes of m, says yes with prob (a+k)^g / ((a+k)^g+(a+m-k)^g).
+// g=1 is Polya's urn: identical in law to someone with a fixed hidden inclination, drawn beforehand (de Finetti).
+const { Lives: L } = require('../life.js'); const a = 1; const py = (k, m, g) => { const y = (a + k) ** g, n = (a + m - k) ** g; return y / (y + n); };
+console.log('1. Exact check, 10 questions: do sequences with the same number of yeses all have the same probability? (largest ratio)');
+for (const g of [0, .5, 1, 1.5, 2]) { const n = 10, lo = Array(n + 1).fill(9), hi = Array(n + 1).fill(0); for (let x = 0; x < 1 << n; x++) { let k = 0, p = 1; for (let m = 0; m < n; m++) { const y = py(k, m, g), b = x >> m & 1; p *= b ? y : 1 - y; k += b; } lo[k] = Math.min(lo[k], p); hi[k] = Math.max(hi[k], p); } console.log(`   imitation ${g}: ${Math.max(...hi.map((h, k) => h / lo[k])).toFixed(3)}`); }
+// integral check for g=1
+{ const n = 10; let worst = 0; const lf = k => k ? Math.log(k) + lf(k - 1) : 0; for (let k = 0; k <= n; k++) { let p = 1, c = 0; for (let m = 0; m < n; m++) { const y = py(c, m, 1); if (m < k) { p *= y; c++; } else p *= 1 - y; } worst = Math.max(worst, Math.abs(p / Math.exp(lf(k) + lf(n - k) - lf(n + 1)) - 1)); } console.log('   imitation 1 against a hidden inclination drawn uniformly: relative error', worst.toExponential(1)); }
+console.log('\n2. One person, one interview: chance of being caught, at a 5% false-alarm rate. Statistic: average position of the rarer answer, against all orderings of the same answers.');
+const r = L.rng(11); const sim = (n, g) => { const s = new Uint8Array(n); let k = 0; for (let m = 0; m < n; m++) if (r() < py(k, m, g)) { s[m] = 1; k++; } return [s, k]; };
+function z(s, n, k) { const minority = k * 2 <= n ? 1 : 0, c = minority ? k : n - k; if (!c || c === n) return 0; let t = 0; for (let i = 0; i < n; i++) if (s[i] === minority) t += i + 1; return (t - c * (n + 1) / 2) / Math.sqrt(c * (n - c) * (n + 1) / 12); }
+for (const g of [0, .5, 1, 1.25, 1.5, 2, 3]) { const o = []; for (const n of [20, 50, 200, 1000]) { const R = n > 500 ? 3000 : 10000; let c = 0; for (let i = 0; i < R; i++) { const [s, k] = sim(n, g); if (Math.abs(z(s, n, k)) > 1.96) c++; } o.push(`n=${n}: ${(100 * c / R).toFixed(1)}%`); } console.log(`   imitation ${String(g).padEnd(4)}`, o.join('   ')); }
+console.log('\n3. How settled a character looks: share of people whose answers are at least 90% one way, after 200 questions');
+for (const g of [0, .5, 1, 1.25, 1.5, 2, 3]) { let c = 0; for (let i = 0; i < 5000; i++) { const [, k] = sim(200, g); if (k >= 180 || k <= 20) c++; } console.log(`   imitation ${String(g).padEnd(4)} ${(100 * c / 5000).toFixed(1)}%`); }

@@ -1,0 +1,4 @@
+faithful  truth 12.64%   coin-tosser: pushed down to 0.2%, up to 32.8%   real: 12.6% to 12.6%
+penitent  truth 0.85%   coin-tosser: pushed down to 1.0%, up to 71.9%   real: 0.9% to 0.9%
+runaway   truth 7.97%   coin-tosser: pushed down to 2.8%, up to 64.6%   real: 8.0% to 8.0%
+unlucky   truth 6.47%   coin-tosser: pushed down to 38.0%, up to 85.2%   real: 6.5% to 6.5%

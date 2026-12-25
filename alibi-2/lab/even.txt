@@ -1,0 +1,2 @@
+65,536 lives: every cut exactly even           toss-miser 0.000  toss-dramatist 0.000  miser-dramatist 0.000
+80,193 lives: some cuts uneven by one life     toss-miser 1.000  toss-dramatist 0.984  miser-dramatist 1.000

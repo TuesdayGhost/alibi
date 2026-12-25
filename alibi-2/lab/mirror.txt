@@ -1,0 +1,51 @@
+KL in bits over the whole life. "found" = law of the life the interview produces.
+
+belief: the truth.  entropy 12.12 bits, distance from truth KL(q|mu) 0.00
+ heeds reality 0.00: KL(belief|found) 1.991  KL(truth|found) 1.991  TV to belief 0.632  TV to geometric mix 0.632  questions 14.61
+ heeds reality 0.25: KL(belief|found) 0.994  KL(truth|found) 0.994  TV to belief 0.469  TV to geometric mix 0.469  questions 14.48
+ heeds reality 0.50: KL(belief|found) 0.388  KL(truth|found) 0.388  TV to belief 0.296  TV to geometric mix 0.296  questions 14.35
+ heeds reality 0.75: KL(belief|found) 0.086  KL(truth|found) 0.086  TV to belief 0.137  TV to geometric mix 0.137  questions 14.22
+ heeds reality 1.00: KL(belief|found) 0.000  KL(truth|found) 0.000  TV to belief 0.000  TV to geometric mix 0.000  questions 14.11
+
+belief: runaway.  entropy 12.32 bits, distance from truth KL(q|mu) 2.23
+ heeds reality 0.00: KL(belief|found) 3.137  KL(truth|found) 3.100  TV to belief 0.739  TV to geometric mix 0.739  questions 15.39   "runaway": believed 68.7% found 36.3% true 7.97%
+ heeds reality 0.25: KL(belief|found) 2.063  KL(truth|found) 1.558  TV to belief 0.641  TV to geometric mix 0.567  questions 15.39   "runaway": believed 68.7% found 26.1% true 7.97%
+ heeds reality 0.50: KL(belief|found) 1.665  KL(truth|found) 0.613  TV to belief 0.601  TV to geometric mix 0.363  questions 15.35   "runaway": believed 68.7% found 18.0% true 7.97%
+ heeds reality 0.75: KL(belief|found) 1.774  KL(truth|found) 0.136  TV to belief 0.621  TV to geometric mix 0.164  questions 15.29   "runaway": believed 68.7% found 12.1% true 7.97%
+ heeds reality 1.00: KL(belief|found) 2.234  KL(truth|found) 0.000  TV to belief 0.676  TV to geometric mix 0.000  questions 15.22   "runaway": believed 68.7% found 8.0% true 7.97%
+
+belief: faithful.  entropy 10.13 bits, distance from truth KL(q|mu) 1.21
+ heeds reality 0.00: KL(belief|found) 2.589  KL(truth|found) 2.518  TV to belief 0.708  TV to geometric mix 0.708  questions 14.40   "faithful": believed 63.7% found 23.5% true 12.64%
+ heeds reality 0.25: KL(belief|found) 1.718  KL(truth|found) 1.276  TV to belief 0.601  TV to geometric mix 0.557  questions 14.48   "faithful": believed 63.7% found 20.6% true 12.64%
+ heeds reality 0.50: KL(belief|found) 1.247  KL(truth|found) 0.506  TV to belief 0.520  TV to geometric mix 0.375  questions 14.54   "faithful": believed 63.7% found 17.9% true 12.64%
+ heeds reality 0.75: KL(belief|found) 1.102  KL(truth|found) 0.113  TV to belief 0.507  TV to geometric mix 0.185  questions 14.60   "faithful": believed 63.7% found 15.2% true 12.64%
+ heeds reality 1.00: KL(belief|found) 1.206  KL(truth|found) 0.000  TV to belief 0.549  TV to geometric mix 0.000  questions 14.64   "faithful": believed 63.7% found 12.6% true 12.64%
+
+belief: penitent.  entropy 11.76 bits, distance from truth KL(q|mu) 5.70
+ heeds reality 0.00: KL(belief|found) 2.173  KL(truth|found) 3.680  TV to belief 0.657  TV to geometric mix 0.657  questions 14.54   "penitent": believed 76.5% found 57.2% true 0.85%
+ heeds reality 0.25: KL(belief|found) 1.973  KL(truth|found) 1.634  TV to belief 0.617  TV to geometric mix 0.486  questions 15.41   "penitent": believed 76.5% found 27.5% true 0.85%
+ heeds reality 0.50: KL(belief|found) 2.702  KL(truth|found) 0.583  TV to belief 0.683  TV to geometric mix 0.301  questions 15.82   "penitent": believed 76.5% found 9.8% true 0.85%
+ heeds reality 0.75: KL(belief|found) 4.020  KL(truth|found) 0.121  TV to belief 0.744  TV to geometric mix 0.138  questions 15.87   "penitent": believed 76.5% found 3.0% true 0.85%
+ heeds reality 1.00: KL(belief|found) 5.696  KL(truth|found) 0.000  TV to belief 0.778  TV to geometric mix 0.000  questions 15.80   "penitent": believed 76.5% found 0.9% true 0.85%
+
+belief: unlucky.  entropy 13.26 bits, distance from truth KL(q|mu) 1.53
+ heeds reality 0.00: KL(belief|found) 1.446  KL(truth|found) 2.624  TV to belief 0.544  TV to geometric mix 0.544  questions 14.77   "unlucky": believed 49.5% found 53.9% true 6.47%
+ heeds reality 0.25: KL(belief|found) 0.794  KL(truth|found) 1.285  TV to belief 0.412  TV to geometric mix 0.396  questions 14.78   "unlucky": believed 49.5% found 36.5% true 6.47%
+ heeds reality 0.50: KL(belief|found) 0.680  KL(truth|found) 0.498  TV to belief 0.374  TV to geometric mix 0.247  questions 14.78   "unlucky": believed 49.5% found 22.0% true 6.47%
+ heeds reality 0.75: KL(belief|found) 0.965  KL(truth|found) 0.110  TV to belief 0.426  TV to geometric mix 0.114  questions 14.77   "unlucky": believed 49.5% found 12.2% true 6.47%
+ heeds reality 1.00: KL(belief|found) 1.534  KL(truth|found) 0.000  TV to belief 0.509  TV to geometric mix 0.000  questions 14.75   "unlucky": believed 49.5% found 6.5% true 6.47%
+
+belief: arbitrary.  entropy 11.13 bits, distance from truth KL(q|mu) 1.27
+ heeds reality 0.00: KL(belief|found) 3.143  KL(truth|found) 2.370  TV to belief 0.748  TV to geometric mix 0.748  questions 14.74
+ heeds reality 0.25: KL(belief|found) 2.100  KL(truth|found) 1.177  TV to belief 0.645  TV to geometric mix 0.591  questions 14.69
+ heeds reality 0.50: KL(belief|found) 1.509  KL(truth|found) 0.458  TV to belief 0.561  TV to geometric mix 0.401  questions 14.64
+ heeds reality 0.75: KL(belief|found) 1.265  KL(truth|found) 0.101  TV to belief 0.517  TV to geometric mix 0.198  questions 14.57
+ heeds reality 1.00: KL(belief|found) 1.269  KL(truth|found) 0.000  TV to belief 0.515  TV to geometric mix 0.000  questions 14.49
+
+Two biographers, one coin-tosser: overlap (1-TV) of the people they find, against overlap of what they believed
+runaway / faithful  found 0.438  believed 0.159
+runaway / penitent  found 0.329  believed 0.163
+runaway / unlucky  found 0.503  believed 0.336
+faithful / penitent  found 0.362  believed 0.180
+faithful / unlucky  found 0.476  believed 0.262
+penitent / unlucky  found 0.343  believed 0.206

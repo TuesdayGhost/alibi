@@ -1,0 +1,32 @@
+Distance (total variation) between two respondents, by manner of questioning. 0 = the same person, 1 = never the same life
+                               exact-toss     exact-miser exact-dramatist      toss-miser  toss-dramatist miser-dramatist
+birth to death, open                0.780           1.000           0.999           1.000           0.993           1.000
+death to birth, open                0.900           0.966           1.000           0.999           0.990           1.000
+birth to death, yes/no              0.838           1.000           1.000           1.000           0.998           1.000
+most news (yes/no)                  0.632           1.000           0.986           1.000           0.992           1.000
+even cut by weight                  0.224           1.000           0.965           1.000           0.975           1.000
+even cut by count                   0.823           1.000           0.993           1.000           0.984           1.000
+
+Distance between two manners of questioning, for ONE respondent (largest and mean over pairs of the first four manners)
+exact      max 0.000 mean 0.000
+toss       max 0.771 mean 0.631
+miser      max 1.000 mean 1.000
+dramatist  max 1.000 mean 1.000
+
+How each respondent would be described (share of lives fitting the reading: runaway / faithful / penitent / unlucky)
+exact      birth to death, open        8.0%  12.6%   0.9%   6.5%
+exact      death to birth, open        8.0%  12.6%   0.9%   6.5%
+exact      birth to death, yes/no      8.0%  12.6%   0.9%   6.5%
+exact      most news (yes/no)          8.0%  12.6%   0.9%   6.5%
+toss       birth to death, open       25.0%   1.8%   4.2%  50.3%
+toss       death to birth, open       14.2%  13.0%  52.5%  54.1%
+toss       birth to death, yes/no     20.0%   1.1%   4.7%  52.4%
+toss       most news (yes/no)         10.2%  10.4%   3.1%  37.8%
+miser      birth to death, open       33.3%  33.3% 100.0%  63.0%
+miser      death to birth, open       43.7%   0.0%   0.0%  50.0%
+miser      birth to death, yes/no      0.0%  50.0%   0.0%  62.5%
+miser      most news (yes/no)         43.8%   0.0%  50.0%  50.0%
+dramatist  birth to death, open        0.0%   0.0%   0.0%  16.7%
+dramatist  death to birth, open        0.0%   0.0%   0.0%  66.7%
+dramatist  birth to death, yes/no      0.0%   0.0%   0.0%  50.0%
+dramatist  most news (yes/no)          0.0%  75.0%   0.0%  12.5%
