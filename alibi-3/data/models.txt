@@ -1,0 +1,28 @@
+claude-haiku-5-5  F 8, B 12  energy 7.11, p = 0.0002  events F 1.38, B 5.00
+    brother     F {'no': 4, 'yes': 4}   B {'yes': 12}
+    school      F {'yes': 4, 'no': 4}   B {'no': 12}
+    left        F {'no': 7, 'ran': 1}   B {'ran': 10, 'no': 1, 'sent': 1}
+    married     F {'yes': 2, 'no': 6}   B {'yes': 12}
+    child       F {'yes': 2, 'no': 6}   B {'yes': 12}
+    betrayal    F {'no': 8}   B {'no': 8, 'yes': 4}
+    returned    F {'na': 7, 'yes': 1}   B {'yes': 11, 'na': 1}
+    reconciled  F {'no': 7, 'yes': 1}   B {'yes': 8, 'no': 4}
+    beside      F {'child': 2, 'nobody': 5, 'brother': 1}   B {'husband': 11, 'child': 1}
+claude-opus-5-6  F 12, B 8  energy 7.78, p = 0.0002  events F 2.83, B 6.25
+    left        F {'no': 5, 'sent': 7}   B {'ran': 6, 'sent': 2}
+    married     F {'no': 11, 'yes': 1}   B {'yes': 5, 'no': 3}
+    betrayal    F {'no': 12}   B {'yes': 8}
+    returned    F {'na': 5, 'yes': 7}   B {'yes': 8}
+    widowed     F {'no': 11, 'yes': 1}   B {'yes': 5, 'no': 3}
+    age         F {'old': 12}   B {'middle': 8}
+    death       F {'fever': 3, 'sleep': 9}   B {'fever': 6, 'sea': 2}
+    beside      F {'brother': 4, 'child': 8}   B {'brother': 8}
+claude-sonnet-5-6  F 20, B 20  energy 9.23, p = 0.0002  events F 1.30, B 6.85
+    left        F {'no': 18, 'sent': 2}   B {'sent': 13, 'ran': 7}
+    married     F {'no': 16, 'yes': 4}   B {'yes': 20}
+    child       F {'no': 11, 'yes': 9}   B {'yes': 19, 'no': 1}
+    betrayal    F {'no': 20}   B {'yes': 18, 'no': 2}
+    returned    F {'na': 18, 'yes': 2}   B {'yes': 20}
+    widowed     F {'no': 16, 'yes': 4}   B {'yes': 20}
+    reconciled  F {'no': 15, 'yes': 5}   B {'yes': 20}
+    death       F {'sleep': 20}   B {'fever': 12, 'sleep': 8}

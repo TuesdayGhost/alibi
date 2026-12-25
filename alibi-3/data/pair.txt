@@ -1,0 +1,4 @@
+left      asked first: 6/8 (consequence yes 6/8)   asked after its consequence: 8/8 (consequence yes 8/8)
+betrayal  asked first: 0/8 (consequence yes 8/8)   asked after its consequence: 7/8 (consequence yes 7/8)
+married   asked first: 7/8 (consequence yes 7/8)   asked after its consequence: 7/8 (consequence yes 7/8)
+PRIMARY  event rate, asked second minus asked first: +0.375, p = 0.0030
