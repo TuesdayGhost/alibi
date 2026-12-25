@@ -85,3 +85,15 @@ Written after the baseline, before these subjects were launched. The baseline re
 - Key sha256: `eabdb83893c0781f1f73bae007d4084dd6302670b04ce1cc44707a614ded55a7`
 
 The Opus and Haiku replication registered at the start is launched alongside.
+
+---
+
+# Addendum 4
+
+Written after the first-question test, before these subjects were launched. Length was not supported (yes-rates 2 against 16 announced: +0.17, p = 0.12). Wording mattered a great deal ("inform on" 0 of 16, "a serious wrong" 10 of 16, p = 0.0001). This shows a flaw in the hint test: its target questions were reworded, and the plain "yes" to leaving sat at the ceiling (16 of 16), so that half of the test could not have shown an effect.
+
+**Swap test.** 48 new Sonnet subjects. Two questions each, in the main experiment's exact wording, 16 announced. Three pairs of an event and its consequence: left/returned, betrayal/reconciled, married/widowed. Half are asked the event first, half the consequence first. 8 per cell.
+- *Hypothesis:* the event is more common when its consequence was asked first. Test: difference in event rate, permuting order within pair, two-sided, 0.05.
+- *If it fails,* the pattern in the random-order group was chance or needs a longer history, and I have no supported mechanism for the main result.
+- *Not a pure hint test:* answering "she came back" commits a subject to "she left". That is part of the mechanism being tested: a question about the consequence gets a yes, and the yes then implies the event. The rate at which the consequence is affirmed is reported for both orders.
+- Key sha256: `ddc358616ad363369c02ec2d129bf1b523d013142ee854d491a05f48e9eafdf7`
